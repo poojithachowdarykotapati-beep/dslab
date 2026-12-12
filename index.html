@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Data Science Digital Library - Kotapati Poojitha</title>
+    <title>Poojitha Digital Library</title>
     <!-- Fallback FontAwesome Icons + Google Fonts -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
@@ -402,7 +402,72 @@
         ::-webkit-scrollbar-thumb { background: rgba(20, 184, 166, 0.3); border-radius: 9999px; }
         ::-webkit-scrollbar-thumb:hover { background: rgba(20, 184, 166, 0.6); }
 
+        /* Additional Offline-Safe Utilities for Poojitha Digital Library */
+        .top-full { top: 100% !important; }
+        .w-56 { width: 14rem !important; }
+        .w-60 { width: 15rem !important; }
+        .w-7 { width: 1.75rem !important; }
+        .h-7 { height: 1.75rem !important; }
+        .p-2\.5 { padding: 0.625rem !important; }
+        .px-2 { padding-left: 0.5rem !important; padding-right: 0.5rem !important; }
+        .py-2\.5 { padding-top: 0.625rem !important; padding-bottom: 0.625rem !important; }
+        .pb-4 { padding-bottom: 1rem !important; }
+        .mt-5 { margin-top: 1.25rem !important; }
+        .ml-3 { margin-left: 0.75rem !important; }
+        .gap-1\.5 { gap: 0.375rem !important; }
+        .shrink-0 { flex-shrink: 0 !important; }
+        .truncate { overflow: hidden !important; text-overflow: ellipsis !important; white-space: nowrap !important; }
+
+        .bg-sky-500\/10 { background-color: rgba(14, 165, 233, 0.1) !important; }
+        .bg-sky-500\/20 { background-color: rgba(14, 165, 233, 0.2) !important; }
+        .text-sky-300 { color: #7dd3fc !important; }
+        .text-sky-400 { color: #38bdf8 !important; }
+        .border-sky-500\/20 { border-color: rgba(14, 165, 233, 0.2) !important; }
+        .border-sky-500\/30 { border-color: rgba(14, 165, 233, 0.3) !important; }
+        .hover\:border-sky-400\/40:hover { border-color: rgba(56, 189, 248, 0.4) !important; }
+        .hover\:border-teal-400\/40:hover { border-color: rgba(45, 212, 191, 0.4) !important; }
+        .hover\:border-amber-400\/40:hover { border-color: rgba(251, 191, 36, 0.4) !important; }
+        .hover\:border-cyan-400\/40:hover { border-color: rgba(34, 211, 238, 0.4) !important; }
+        .hover\:border-emerald-400\/40:hover { border-color: rgba(52, 211, 153, 0.4) !important; }
+        .hover\:border-indigo-400\/40:hover { border-color: rgba(129, 140, 248, 0.4) !important; }
+        .hover\:border-rose-400\/40:hover { border-color: rgba(251, 113, 133, 0.4) !important; }
+
+        .bg-indigo-500\/10 { background-color: rgba(99, 102, 241, 0.1) !important; }
+        .bg-indigo-500\/20 { background-color: rgba(99, 102, 241, 0.2) !important; }
+        .text-indigo-300 { color: #a5b4fc !important; }
+        .text-indigo-400 { color: #818cf8 !important; }
+        .border-indigo-500\/20 { border-color: rgba(99, 102, 241, 0.2) !important; }
+        .border-indigo-500\/30 { border-color: rgba(99, 102, 241, 0.3) !important; }
+
+        .bg-amber-500\/10 { background-color: rgba(245, 158, 11, 0.1) !important; }
+        .bg-rose-500\/10 { background-color: rgba(244, 63, 94, 0.1) !important; }
+        .text-amber-300 { color: #fcd34d !important; }
+        .text-emerald-300 { color: #6ee7b7 !important; }
+        .text-cyan-300 { color: #67e8f9 !important; }
+        .text-rose-300 { color: #fda4af !important; }
+        .border-emerald-500\/20 { border-color: rgba(16, 185, 129, 0.2) !important; }
+        .border-cyan-500\/20 { border-color: rgba(6, 182, 212, 0.2) !important; }
+        .border-amber-500\/20 { border-color: rgba(245, 158, 11, 0.2) !important; }
+        .border-rose-500\/20 { border-color: rgba(244, 63, 94, 0.2) !important; }
+
+        .bg-gradient-to-r.from-sky-400.to-cyan-400 {
+            background: linear-gradient(135deg, #38bdf8 0%, #22d3ee 100%) !important;
+            color: #020617 !important;
+        }
+        .bg-gradient-to-r.from-sky-950\/60 {
+            background: linear-gradient(to right, rgba(8, 47, 73, 0.65), #070b19 50%, rgba(12, 74, 110, 0.5)) !important;
+        }
+
         /* Responsive Breakpoint Overrides (Placed at very end to override base mobile-first utilities) */
+        .desktop-nav-only { display: none !important; }
+        .mobile-nav-only { display: flex !important; }
+
+        @media (min-width: 640px) {
+            .sm\:flex { display: flex !important; }
+            .sm\:inline { display: inline !important; }
+            .sm\:hidden { display: none !important; }
+        }
+
         @media (min-width: 768px) {
             .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
             .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
@@ -410,10 +475,17 @@
             .md\:block { display: block !important; }
             .md\:flex { display: flex !important; }
             .md\:hidden { display: none !important; }
+            .md\:flex-row { flex-direction: row !important; }
+            .md\:items-center { align-items: center !important; }
+            .md\:self-auto { align-self: auto !important; }
         }
 
         @media (min-width: 1024px) {
+            .desktop-nav-only { display: flex !important; }
+            .mobile-nav-only { display: none !important; }
             .lg\:flex-row { flex-direction: row !important; }
+            .lg\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+            .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
             .lg\:w-80 {
                 width: 20rem !important;
                 min-width: 20rem !important;
@@ -421,109 +493,146 @@
                 flex: 0 0 20rem !important;
             }
         }
+
+        @media (min-width: 1280px) {
+            .xl\:block { display: block !important; }
+        }
     </style>
 </head>
 <body class="bg-[#020617] text-slate-100 antialiased min-h-screen flex flex-col selection:bg-teal-500 selection:text-slate-950">
 
-    <div class="flex flex-1 min-h-screen relative">
-        <!-- Icon-Only Sidebar Navigation -->
-        <aside class="w-20 bg-[#070b19] text-slate-300 flex flex-col items-center py-6 fixed inset-y-0 left-0 z-50 border-r border-teal-500/20 shadow-2xl justify-between">
-            <!-- Brand Logo Icon -->
-            <div class="flex flex-col items-center">
-                <div onclick="switchTab('home')" class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-teal-400 to-emerald-400 flex items-center justify-center text-slate-950 shadow-lg shadow-teal-500/30 font-bold group relative cursor-pointer active:scale-95 transition" title="Data Science Digital Library">
-                    <i class="fa-solid fa-code text-xl"></i>
-                    <span class="absolute left-full ml-3 px-3 py-1.5 bg-slate-900 border border-teal-500/30 text-white text-[11px] font-bold rounded-xl shadow-2xl whitespace-nowrap opacity-0 group-hover:opacity-100 pointer-events-none transition z-50">
-                        Data Science Digital Library
-                    </span>
+    <div class="flex flex-col flex-1 min-h-screen relative">
+        <!-- Poojitha Digital Library Top Navigation Bar -->
+        <header class="bg-[#070b19]/95 backdrop-blur-md border-b border-teal-500/20 sticky top-0 z-40 px-4 md:px-8 py-3 shadow-lg">
+            <div class="flex items-center justify-between gap-4">
+                <!-- Left: Brand + Exact Requested Horizontal Navigation Order -->
+                <div class="flex items-center flex-wrap gap-2">
+                    <!-- Brand Name: Poojitha Digital Library -->
+                    <button onclick="navigatePortal('home')" class="flex items-center gap-2.5 pr-3 py-1 rounded-xl hover:bg-teal-500/10 transition text-left shrink-0" title="Poojitha Digital Library">
+                        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-teal-400 to-emerald-400 flex items-center justify-center text-slate-950 shadow-md font-bold shrink-0">
+                            <i class="fa-solid fa-book-open-reader text-sm"></i>
+                        </div>
+                        <span class="text-sm font-extrabold text-white tracking-tight whitespace-nowrap">Poojitha Digital Library</span>
+                    </button>
+
+                    <!-- Home Icon right next to Brand Name -->
+                    <button onclick="navigatePortal('home')" id="top-nav-home" class="top-nav-btn w-9 h-9 rounded-xl flex items-center justify-center bg-gradient-to-r from-teal-400 to-emerald-400 text-slate-950 font-bold shadow-md transition shrink-0" title="Home">
+                        <i class="fa-solid fa-house text-sm"></i>
+                    </button>
+
+                    <!-- Desktop Top Navigation Items -->
+                    <nav class="desktop-nav-only items-center gap-1.5 ml-1">
+                        <!-- Subjects Dropdown -->
+                        <div id="subjects-dropdown-wrapper" class="relative">
+                            <button onclick="toggleSubjectsDropdown(event)" id="top-nav-subjects" class="top-nav-btn px-3 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-teal-500/10 flex items-center gap-1.5 transition whitespace-nowrap">
+                                <i class="fa-solid fa-layer-group text-teal-400 text-xs"></i>
+                                <span>Subjects</span>
+                                <i id="subjects-chevron" class="fa-solid fa-chevron-down text-[10px] text-slate-400 transition"></i>
+                            </button>
+                            <div id="subjects-dropdown-menu" class="hidden absolute left-0 top-full mt-2 w-60 bg-[#070b19] border border-teal-500/30 rounded-2xl shadow-2xl p-2 z-50 space-y-1">
+                                <button onclick="openSubject('cc', 'home')" id="subject-opt-cc" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-sky-500/10 flex items-center gap-3 transition">
+                                    <div class="w-8 h-8 rounded-xl bg-sky-500/10 border border-sky-500/30 text-sky-400 flex items-center justify-center shrink-0">
+                                        <i class="fa-solid fa-cloud text-xs"></i>
+                                    </div>
+                                    <div class="min-w-0">
+                                        <p class="text-xs font-bold text-white">Cloud Computing</p>
+                                        <p class="text-[10px] text-slate-400">Modules, Experiments &amp; Tools</p>
+                                    </div>
+                                </button>
+                                <button onclick="openSubject('ds', 'home')" id="subject-opt-ds" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-teal-500/10 flex items-center gap-3 transition">
+                                    <div class="w-8 h-8 rounded-xl bg-teal-500/10 border border-teal-500/30 text-teal-400 flex items-center justify-center shrink-0">
+                                        <i class="fa-solid fa-chart-line text-xs"></i>
+                                    </div>
+                                    <div class="min-w-0">
+                                        <p class="text-xs font-bold text-white">Data Science</p>
+                                        <p class="text-[10px] text-slate-400">5 Modules • 10 Experiments</p>
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Hackathons -->
+                        <button onclick="navigatePortal('hackathons')" id="top-nav-hackathons" class="top-nav-btn px-3 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-teal-500/10 flex items-center gap-1.5 transition whitespace-nowrap">
+                            <i class="fa-solid fa-trophy text-amber-400 text-xs"></i>
+                            <span>Hackathons</span>
+                        </button>
+
+                        <!-- Projects -->
+                        <button onclick="navigatePortal('projects')" id="top-nav-projects" class="top-nav-btn px-3 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-teal-500/10 flex items-center gap-1.5 transition whitespace-nowrap">
+                            <i class="fa-solid fa-diagram-project text-cyan-400 text-xs"></i>
+                            <span>Projects</span>
+                        </button>
+
+                        <!-- Skills Learn -->
+                        <button onclick="navigatePortal('skills')" id="top-nav-skills" class="top-nav-btn px-3 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-teal-500/10 flex items-center gap-1.5 transition whitespace-nowrap">
+                            <i class="fa-solid fa-graduation-cap text-emerald-400 text-xs"></i>
+                            <span>Skills Learn</span>
+                        </button>
+
+                        <!-- Certifications -->
+                        <button onclick="navigatePortal('certifications')" id="top-nav-certifications" class="top-nav-btn px-3 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-teal-500/10 flex items-center gap-1.5 transition whitespace-nowrap">
+                            <i class="fa-solid fa-certificate text-indigo-400 text-xs"></i>
+                            <span>Certifications</span>
+                        </button>
+
+                        <!-- Careers -->
+                        <button onclick="navigatePortal('careers')" id="top-nav-careers" class="top-nav-btn px-3 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-teal-500/10 flex items-center gap-1.5 transition whitespace-nowrap">
+                            <i class="fa-solid fa-briefcase text-rose-400 text-xs"></i>
+                            <span>Careers</span>
+                        </button>
+                    </nav>
                 </div>
-            </div>
 
-            <!-- Central Navigation Icons -->
-            <nav class="flex flex-col items-center space-y-4 my-auto">
-                <!-- Home Icon -->
-                <a href="javascript:void(0)" onclick="switchTab('home')" id="nav-home" class="nav-link w-12 h-12 rounded-2xl flex items-center justify-center text-slate-950 bg-gradient-to-r from-teal-400 to-emerald-400 font-bold transition shadow-lg relative group">
-                    <i class="fa-solid fa-house text-lg"></i>
-                    <span class="absolute left-full ml-3 px-3 py-1.5 bg-slate-900 border border-teal-500/30 text-white text-xs font-semibold rounded-xl shadow-2xl opacity-0 group-hover:opacity-100 pointer-events-none transition whitespace-nowrap z-50">
-                        Home Dashboard
-                    </span>
-                </a>
-
-                <!-- Modules Icon -->
-                <a href="javascript:void(0)" onclick="switchTab('modules')" id="nav-modules" class="nav-link w-12 h-12 rounded-2xl flex items-center justify-center text-slate-400 hover:text-white hover:bg-teal-500/10 font-medium transition relative group">
-                    <i class="fa-solid fa-book-bookmark text-lg"></i>
-                    <span class="absolute left-full ml-3 px-3 py-1.5 bg-slate-900 border border-teal-500/30 text-white text-xs font-semibold rounded-xl shadow-2xl opacity-0 group-hover:opacity-100 pointer-events-none transition whitespace-nowrap z-50">
-                        Modules (<span id="module-count-badge">5</span>)
-                    </span>
-                </a>
-
-                <!-- Experiments Icon -->
-                <a href="javascript:void(0)" onclick="switchTab('experiments')" id="nav-experiments" class="nav-link w-12 h-12 rounded-2xl flex items-center justify-center text-slate-400 hover:text-white hover:bg-teal-500/10 font-medium transition relative group">
-                    <i class="fa-solid fa-flask-vial text-lg"></i>
-                    <span class="absolute left-full ml-3 px-3 py-1.5 bg-slate-900 border border-teal-500/30 text-white text-xs font-semibold rounded-xl shadow-2xl opacity-0 group-hover:opacity-100 pointer-events-none transition whitespace-nowrap z-50">
-                        Experiments Hub (<span id="experiment-count-badge">10</span>)
-                    </span>
-                </a>
-
-                <!-- Tools Icon -->
-                <a href="javascript:void(0)" onclick="switchTab('tools')" id="nav-tools" class="nav-link w-12 h-12 rounded-2xl flex items-center justify-center text-slate-400 hover:text-white hover:bg-teal-500/10 font-medium transition relative group">
-                    <i class="fa-solid fa-toolbox text-lg"></i>
-                    <span class="absolute left-full ml-3 px-3 py-1.5 bg-slate-900 border border-teal-500/30 text-white text-xs font-semibold rounded-xl shadow-2xl opacity-0 group-hover:opacity-100 pointer-events-none transition whitespace-nowrap z-50">
-                        Tools (<span id="tools-count-badge">10</span>)
-                    </span>
-                </a>
-
-                <!-- Projects Icon -->
-                <a href="javascript:void(0)" onclick="switchTab('projects')" id="nav-projects" class="nav-link w-12 h-12 rounded-2xl flex items-center justify-center text-slate-400 hover:text-white hover:bg-teal-500/10 font-medium transition relative group">
-                    <i class="fa-solid fa-diagram-project text-lg"></i>
-                    <span class="absolute left-full ml-3 px-3 py-1.5 bg-slate-900 border border-teal-500/30 text-white text-xs font-semibold rounded-xl shadow-2xl opacity-0 group-hover:opacity-100 pointer-events-none transition whitespace-nowrap z-50">
-                        Projects (<span id="projects-count-badge">2</span>)
-                    </span>
-                </a>
-            </nav>
-
-            <!-- Bottom University Icon -->
-            <div class="flex flex-col items-center">
-                <div class="w-10 h-10 rounded-xl bg-teal-500/10 border border-teal-500/20 flex items-center justify-center text-teal-400 relative group cursor-default">
-                    <i class="fa-solid fa-shield-halved text-base"></i>
-                    <span class="absolute left-full ml-3 px-3 py-1.5 bg-slate-900 border border-teal-500/30 text-white text-[11px] font-semibold rounded-xl shadow-2xl opacity-0 group-hover:opacity-100 pointer-events-none transition whitespace-nowrap z-50">
-                        Mohan Babu University • CSE-DS
-                    </span>
-                </div>
-            </div>
-        </aside>
-
-        <!-- Main Workspace Area -->
-        <div class="flex-1 ml-20 flex flex-col min-w-0">
-            <header class="bg-[#070b19]/90 backdrop-blur-md border-b border-teal-500/20 sticky top-0 z-40 px-8 py-4 flex items-center justify-between shadow-sm">
-                <div class="flex items-center space-x-4 flex-1 max-w-lg">
-                    <div class="relative w-full">
-                        <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-500">
+                <!-- Right: Search + Student Badge + Mobile Menu Button -->
+                <div class="flex items-center gap-3 shrink-0">
+                    <div class="relative hidden md:block" style="width: 190px;">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-500">
                             <i class="fa-solid fa-magnifying-glass text-xs"></i>
                         </span>
-                        <input type="text" id="global-search" oninput="handleSearch(this.value)" placeholder="Search modules, experiments, tools..." class="w-full pl-10 pr-4 py-2 bg-[#020617] border border-teal-500/30 rounded-xl text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-teal-400 transition">
-                    </div>
-                </div>
-
-                <div class="flex items-center space-x-4">
-                    <div class="hidden sm:flex items-center space-x-2 px-3.5 py-1.5 rounded-xl bg-teal-500/10 border border-teal-500/30 text-teal-300 text-xs font-semibold">
-                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                        <span>Verified Digital Library</span>
+                        <input type="text" id="global-search" oninput="handleSearch(this.value)" placeholder="Search library..." class="w-full pl-9 pr-3 py-1.5 bg-[#020617] border border-teal-500/30 rounded-xl text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-teal-400 transition">
                     </div>
 
-                    <div class="flex items-center space-x-3.5 border-l pl-5 border-teal-500/20">
-                        <div id="header-avatar-container" class="w-9 h-9 rounded-full flex items-center justify-center border-2 border-teal-400 bg-teal-500/20 text-teal-400 font-bold overflow-hidden shadow-md">
+                    <div class="flex items-center space-x-2.5 border-l pl-3 border-teal-500/20">
+                        <div id="header-avatar-container" class="w-9 h-9 rounded-full flex items-center justify-center border-2 border-teal-400 bg-teal-500/20 text-teal-400 font-bold overflow-hidden shadow-md shrink-0">
                             <span id="header-initials">KP</span>
                             <img id="header-avatar" src="" alt="" class="w-full h-full object-cover hidden">
                         </div>
-                        <div class="hidden md:block text-right">
+                        <div class="hidden xl:block text-right">
                             <p id="header-name" class="text-xs font-bold text-white tracking-wide">KOTAPATI POOJITHA</p>
                             <p id="header-roll" class="text-[10px] text-teal-400 font-mono">24102A030050</p>
                         </div>
                     </div>
-                </div>
-            </header>
 
-            <main class="flex-1 p-8 flex flex-col lg:flex-row gap-8">
+                    <button onclick="toggleMobileNav()" class="mobile-nav-only w-9 h-9 rounded-xl bg-teal-500/10 border border-teal-500/30 text-teal-300 items-center justify-center hover:bg-teal-500/20 transition" aria-label="Toggle Menu">
+                        <i class="fa-solid fa-bars text-sm"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Navigation Drawer -->
+            <div id="mobile-nav-drawer" class="hidden mt-3 pt-3 border-t border-teal-500/20 space-y-2">
+                <div class="relative w-full md:hidden">
+                    <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-500">
+                        <i class="fa-solid fa-magnifying-glass text-xs"></i>
+                    </span>
+                    <input type="text" oninput="handleSearch(this.value)" placeholder="Search modules, experiments, careers..." class="w-full pl-9 pr-3 py-2 bg-[#020617] border border-teal-500/30 rounded-xl text-xs text-slate-200 placeholder-slate-500 focus:outline-none">
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <button onclick="navigatePortal('home'); toggleMobileNav(false)" class="px-3 py-2 rounded-xl bg-[#020617] border border-teal-500/20 text-xs font-semibold text-slate-200 text-left flex items-center gap-2"><i class="fa-solid fa-house text-teal-400"></i><span>Home</span></button>
+                    <button onclick="openSubject('cc', 'home'); toggleMobileNav(false)" class="px-3 py-2 rounded-xl bg-[#020617] border border-sky-500/20 text-xs font-semibold text-slate-200 text-left flex items-center gap-2"><i class="fa-solid fa-cloud text-sky-400"></i><span>Cloud Computing</span></button>
+                    <button onclick="openSubject('ds', 'home'); toggleMobileNav(false)" class="px-3 py-2 rounded-xl bg-[#020617] border border-teal-500/20 text-xs font-semibold text-slate-200 text-left flex items-center gap-2"><i class="fa-solid fa-chart-line text-teal-400"></i><span>Data Science</span></button>
+                    <button onclick="navigatePortal('hackathons'); toggleMobileNav(false)" class="px-3 py-2 rounded-xl bg-[#020617] border border-teal-500/20 text-xs font-semibold text-slate-200 text-left flex items-center gap-2"><i class="fa-solid fa-trophy text-amber-400"></i><span>Hackathons</span></button>
+                    <button onclick="navigatePortal('projects'); toggleMobileNav(false)" class="px-3 py-2 rounded-xl bg-[#020617] border border-teal-500/20 text-xs font-semibold text-slate-200 text-left flex items-center gap-2"><i class="fa-solid fa-diagram-project text-cyan-400"></i><span>Projects</span></button>
+                    <button onclick="navigatePortal('skills'); toggleMobileNav(false)" class="px-3 py-2 rounded-xl bg-[#020617] border border-teal-500/20 text-xs font-semibold text-slate-200 text-left flex items-center gap-2"><i class="fa-solid fa-graduation-cap text-emerald-400"></i><span>Skills Learn</span></button>
+                    <button onclick="navigatePortal('certifications'); toggleMobileNav(false)" class="px-3 py-2 rounded-xl bg-[#020617] border border-teal-500/20 text-xs font-semibold text-slate-200 text-left flex items-center gap-2"><i class="fa-solid fa-certificate text-indigo-400"></i><span>Certifications</span></button>
+                    <button onclick="navigatePortal('careers'); toggleMobileNav(false)" class="px-3 py-2 rounded-xl bg-[#020617] border border-teal-500/20 text-xs font-semibold text-slate-200 text-left flex items-center gap-2"><i class="fa-solid fa-briefcase text-rose-400"></i><span>Careers</span></button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Workspace Area -->
+        <div class="flex-1 flex flex-col min-w-0">
+            <main class="flex-1 p-4 md:p-8 flex flex-col lg:flex-row gap-8 max-w-7xl w-full mx-auto">
                 <!-- Content Container -->
                 <div class="flex-1 min-w-0" id="main-content-area"></div>
 
@@ -1452,6 +1561,307 @@ pd.read_csv = safe_read_csv
     }
 ];
 
+        // Cloud Computing Subject Datasets (Structured identically to Data Science, ready to populate)
+        const defaultCCModules = [];
+        const defaultCCExperiments = [];
+        const defaultCCTools = [];
+        const defaultCCProjects = [];
+
+        // Poojitha Digital Library Portal Sections Data
+        const defaultHackathons = [
+            {
+                id: 'hack-1',
+                title: 'Smart India Hackathon (SIH)',
+                domain: 'Data Science & Civic Tech',
+                status: 'National Level',
+                theme: 'AI-Driven Civic Grievance & Smart Campus Monitoring',
+                desc: 'National innovation hackathon solving real-world public governance, sustainability, and smart classroom analytics challenges.',
+                technologies: ['Python', 'Scikit-Learn', 'React', 'REST APIs', 'Cloud Deployment'],
+                icon: 'fa-trophy'
+            },
+            {
+                id: 'hack-2',
+                title: 'AWS Cloud Builders Challenge',
+                domain: 'Cloud Computing',
+                status: 'Cloud Track',
+                theme: 'Serverless & Scalable Microservices Architecture',
+                desc: 'Design resilient, auto-scaling cloud applications using serverless compute, managed databases, and automated CI/CD pipelines.',
+                technologies: ['AWS Lambda', 'Amazon S3', 'API Gateway', 'DynamoDB', 'Terraform'],
+                icon: 'fa-cloud-bolt'
+            },
+            {
+                id: 'hack-3',
+                title: 'Google Cloud GenAI & Data Hack',
+                domain: 'Cloud & AI',
+                status: 'Innovation Sprint',
+                theme: 'Intelligent Data Pipelines & Cloud ML Inference',
+                desc: 'Build end-to-end analytics dashboards and intelligent assistants powered by cloud data warehouses and machine learning models.',
+                technologies: ['GCP', 'BigQuery', 'Vertex AI', 'Python', 'Docker'],
+                icon: 'fa-brain'
+            },
+            {
+                id: 'hack-4',
+                title: 'MBU TechFest Data & Cloud Sprint',
+                domain: 'Campus Hackathon',
+                status: 'University Level',
+                theme: 'Smart Classroom Carbon Footprint & Energy Analytics',
+                desc: '24-hour engineering sprint creating sensor-driven sustainability analytics and real-time visualization dashboards.',
+                technologies: ['Pandas', 'Matplotlib', 'Flask', 'Cloud Storage', 'Tailwind CSS'],
+                icon: 'fa-bolt'
+            }
+        ];
+
+        const defaultPortfolioProjects = [
+            {
+                id: 'pp-1',
+                name: 'NeoCampus Student Portal',
+                track: 'Fullstack / Web',
+                category: 'Web App',
+                desc: 'College management and academic resource portal built with modern responsive UI and modular student workflows.',
+                technologies: ['React', 'Tailwind CSS', 'JavaScript', 'REST APIs'],
+                github: 'https://github.com/poojithachowdarykotapati-beep'
+            },
+            {
+                id: 'pp-2',
+                name: 'Civic Grievance Redressal Platform',
+                track: 'Fullstack / Web',
+                category: 'Fullstack',
+                desc: 'Centralized civic issue reporting and tracking platform enabling transparent complaint resolution and status monitoring.',
+                technologies: ['HTML5', 'CSS3', 'JavaScript', 'Node.js', 'Database'],
+                github: 'https://github.com/kotapatipoojitha/civic-portal'
+            },
+            {
+                id: 'pp-3',
+                name: 'Smart Classroom Carbon Footprint Monitor',
+                track: 'Data Science',
+                category: 'Data Analytics & IoT',
+                desc: 'Data-driven monitoring system analyzing classroom energy usage, occupancy patterns, and carbon footprint reduction insights.',
+                technologies: ['Python', 'Pandas', 'Matplotlib', 'Scikit-Learn', 'Data Visualization'],
+                github: 'https://github.com/poojithachowdarykotapati-beep/DataScience'
+            },
+            {
+                id: 'pp-4',
+                name: 'Cloud-Native Scalable Lab Portal',
+                track: 'Cloud Computing',
+                category: 'Cloud Architecture',
+                desc: 'Static & serverless web architecture designed for high-availability academic libraries with edge CDN delivery and zero-server maintenance.',
+                technologies: ['GitHub Pages', 'CDN', 'Cloud Storage', 'Pyodide WASM', 'CI/CD'],
+                github: 'https://github.com/poojithachowdarykotapati-beep/dslab'
+            }
+        ];
+
+        const defaultSkills = [
+            {
+                id: 'sk-1',
+                name: 'Cloud Computing Foundations & Architecture',
+                track: 'Cloud Computing',
+                level: 'Core Track',
+                icon: 'fa-cloud',
+                desc: 'Understand IaaS, PaaS, SaaS, virtualization, regions/availability zones, IAM security, and highly available cloud design.',
+                topics: ['AWS / Azure / GCP Core', 'Virtual Machines & VPC', 'Object Storage (S3)', 'IAM & Security Policies']
+            },
+            {
+                id: 'sk-2',
+                name: 'Containers, Docker & Kubernetes',
+                track: 'Cloud Computing',
+                level: 'Intermediate',
+                icon: 'fa-cubes',
+                desc: 'Package applications into portable containers and orchestrate scalable microservices across cloud clusters.',
+                topics: ['Dockerfiles & Images', 'Container Networking', 'Kubernetes Pods & Services', 'Auto-Scaling']
+            },
+            {
+                id: 'sk-3',
+                name: 'Python for Data Science & Analytics',
+                track: 'Data Science',
+                level: 'Advanced',
+                icon: 'fa-python',
+                desc: 'Master data manipulation, exploratory data analysis, statistical summaries, and automated reporting workflows.',
+                topics: ['Pandas DataFrames', 'NumPy Arrays', 'Data Cleaning & Imputation', 'JSON / CSV / Excel Pipelines']
+            },
+            {
+                id: 'sk-4',
+                name: 'Machine Learning & NLP',
+                track: 'Data Science',
+                level: 'Intermediate',
+                icon: 'fa-brain',
+                desc: 'Build predictive regression, classification, clustering, and sentiment/emotion detection pipelines.',
+                topics: ['Scikit-Learn', 'K-Means Clustering', 'TF-IDF & Naive Bayes', 'Model Evaluation Metrics']
+            },
+            {
+                id: 'sk-5',
+                name: 'Data Visualization & Storytelling',
+                track: 'Data Science',
+                level: 'Core Track',
+                icon: 'fa-chart-column',
+                desc: 'Communicate analytical findings clearly through statistical plots, distributions, heatmaps, and dashboards.',
+                topics: ['Matplotlib', 'Seaborn', 'Histograms & Scatter Plots', 'Executive Dashboards']
+            },
+            {
+                id: 'sk-6',
+                name: 'DevOps, Linux & SQL Databases',
+                track: 'Core Programming',
+                level: 'Essential',
+                icon: 'fa-terminal',
+                desc: 'Manage Linux servers, relational queries, version control workflows, and automated cloud deployments.',
+                topics: ['Linux CLI & Shell', 'SQL & Joins', 'Git & GitHub Actions', 'REST APIs']
+            }
+        ];
+
+        const defaultCertifications = [
+            {
+                id: 'cert-1',
+                title: 'AWS Certified Cloud Practitioner (CLF-C02)',
+                provider: 'Amazon Web Services',
+                track: 'Cloud Computing',
+                level: 'Foundational',
+                status: 'Recommended Cloud Cert',
+                desc: 'Validates overall understanding of AWS Cloud concepts, security, core services, billing, and cloud architecture best practices.',
+                skills: ['EC2 & Lambda', 'S3 & RDS', 'IAM Security', 'Cloud Economics']
+            },
+            {
+                id: 'cert-2',
+                title: 'Microsoft Certified: Azure Fundamentals (AZ-900)',
+                provider: 'Microsoft Azure',
+                track: 'Cloud Computing',
+                level: 'Foundational',
+                status: 'Cloud Track',
+                desc: 'Covers cloud concepts, Azure architecture and services, governance, compliance, and cloud management tools.',
+                skills: ['Azure Compute', 'Virtual Networks', 'Azure Storage', 'RBAC & Governance']
+            },
+            {
+                id: 'cert-3',
+                title: 'Google Cloud Digital Leader',
+                provider: 'Google Cloud',
+                track: 'Cloud Computing',
+                level: 'Foundational',
+                status: 'Cloud Track',
+                desc: 'Demonstrates fluency in Google Cloud digital transformation, data/AI solutions, and infrastructure modernization.',
+                skills: ['BigQuery', 'Compute Engine', 'Cloud Run', 'Cloud Security']
+            },
+            {
+                id: 'cert-4',
+                title: 'Data Science & Machine Learning with Python',
+                provider: 'IBM / Coursera / NPTEL',
+                track: 'Data Science & AI',
+                level: 'Professional',
+                status: 'Core Specialization',
+                desc: 'Hands-on mastery of Python data analysis, visualization, supervised/unsupervised machine learning, and real-world case studies.',
+                skills: ['Python', 'Pandas & NumPy', 'Scikit-Learn', 'Data Visualization']
+            },
+            {
+                id: 'cert-5',
+                title: 'Oracle Cloud Infrastructure (OCI) Foundations',
+                provider: 'Oracle University',
+                track: 'Cloud Computing',
+                level: 'Foundational',
+                status: 'Cloud Track',
+                desc: 'Covers core OCI infrastructure, cloud networking, database services, and enterprise cloud security architecture.',
+                skills: ['OCI Compute', 'VCN Networking', 'Autonomous DB', 'Cloud IAM']
+            },
+            {
+                id: 'cert-6',
+                title: 'SQL & Relational Databases for Data Engineering',
+                provider: 'HackerRank / IBM',
+                track: 'Data Science & AI',
+                level: 'Intermediate',
+                status: 'Skill Verified',
+                desc: 'Validates complex querying, aggregations, window functions, schema design, and database connectivity with Python.',
+                skills: ['SQL Queries', 'Joins & Subqueries', 'SQLite / PostgreSQL', 'ETL Basics']
+            }
+        ];
+
+        const defaultInternships = [
+            {
+                id: 'int-1',
+                role: 'Cloud Engineering Intern',
+                domain: 'Cloud Computing',
+                duration: '8 – 12 Weeks • Hybrid / Remote',
+                desc: 'Assist cloud infrastructure teams in provisioning virtual machines, configuring VPCs, managing S3 storage buckets, and automating deployments.',
+                technologies: ['AWS / Azure', 'Linux', 'Docker', 'GitHub Actions', 'Terraform']
+            },
+            {
+                id: 'int-2',
+                role: 'Data Science & Analytics Intern',
+                domain: 'Data Science',
+                duration: '8 – 16 Weeks • Remote / On-site',
+                desc: 'Clean and analyze real-world datasets, build exploratory visualizations, and train predictive machine learning models for business insights.',
+                technologies: ['Python', 'Pandas', 'NumPy', 'Matplotlib', 'Scikit-Learn', 'SQL']
+            },
+            {
+                id: 'int-3',
+                role: 'Cloud DevOps & Automation Intern',
+                domain: 'Cloud Computing',
+                duration: '12 Weeks • Hybrid',
+                desc: 'Support CI/CD pipeline creation, containerization of microservices, log monitoring, and cloud cost optimization scripts.',
+                technologies: ['Docker', 'Kubernetes', 'CI/CD', 'Bash', 'Python', 'CloudWatch']
+            },
+            {
+                id: 'int-4',
+                role: 'Machine Learning & NLP Intern',
+                domain: 'Data Science',
+                duration: '8 – 12 Weeks • Remote',
+                desc: 'Work on text classification, sentiment analysis, customer segmentation, and model API deployment using modern ML frameworks.',
+                technologies: ['Python', 'NLP', 'TF-IDF', 'Scikit-Learn', 'FastAPI', 'Jupyter']
+            }
+        ];
+
+        const defaultJobRoles = [
+            {
+                id: 'job-1',
+                title: 'Cloud Engineer',
+                domain: 'Cloud Computing',
+                level: 'Entry / Mid-Level',
+                icon: 'fa-cloud',
+                description: 'Designs, deploys, monitors, and maintains scalable cloud infrastructure, virtual networks, storage systems, and identity access controls while ensuring high availability and security compliance.',
+                technologies: ['AWS', 'Microsoft Azure', 'Google Cloud', 'Linux', 'Terraform', 'Docker', 'IAM', 'VPC Networking']
+            },
+            {
+                id: 'job-2',
+                title: 'Cloud Solutions Architect',
+                domain: 'Cloud Computing',
+                level: 'Mid / Senior Level',
+                icon: 'fa-sitemap',
+                description: 'Translates business and technical requirements into resilient, fault-tolerant, and cost-optimized multi-tier cloud architectures using microservices, serverless patterns, and managed cloud services.',
+                technologies: ['AWS Well-Architected', 'Kubernetes', 'Serverless (Lambda)', 'Load Balancers', 'API Gateway', 'Microservices', 'Cloud Security']
+            },
+            {
+                id: 'job-3',
+                title: 'Data Scientist',
+                domain: 'Data Science',
+                level: 'Entry / Mid-Level',
+                icon: 'fa-chart-line',
+                description: 'Extracts actionable insights from structured and unstructured datasets through statistical modeling, exploratory data analysis, predictive machine learning algorithms, and executive data storytelling.',
+                technologies: ['Python', 'Pandas', 'NumPy', 'Scikit-Learn', 'Matplotlib', 'Seaborn', 'SQL', 'Jupyter']
+            },
+            {
+                id: 'job-4',
+                title: 'Machine Learning Engineer',
+                domain: 'Data Science & Cloud AI',
+                level: 'Mid-Level',
+                icon: 'fa-robot',
+                description: 'Builds, trains, optimizes, and productionizes end-to-end machine learning and deep learning pipelines into scalable cloud APIs with automated model monitoring and retraining.',
+                technologies: ['Python', 'TensorFlow', 'PyTorch', 'Scikit-Learn', 'Docker', 'FastAPI', 'MLflow', 'Cloud AI Services']
+            },
+            {
+                id: 'job-5',
+                title: 'Data Engineer',
+                domain: 'Data Science & Cloud Data',
+                level: 'Entry / Mid-Level',
+                icon: 'fa-database',
+                description: 'Architects and operates reliable ETL/ELT data pipelines, distributed data lakes, and cloud data warehouses so analysts and ML models receive clean, trustworthy, low-latency data.',
+                technologies: ['Python', 'SQL', 'Apache Spark', 'AWS Glue / BigQuery', 'Snowflake', 'Apache Airflow', 'Parquet / JSON']
+            },
+            {
+                id: 'job-6',
+                title: 'DevOps & Cloud SRE',
+                domain: 'Cloud Computing',
+                level: 'Mid-Level',
+                icon: 'fa-gears',
+                description: 'Automates software delivery pipelines, infrastructure-as-code deployments, container orchestration, and observability dashboards to guarantee zero-downtime cloud reliability.',
+                technologies: ['Docker', 'Kubernetes', 'GitHub Actions', 'Jenkins', 'Terraform', 'Prometheus', 'Grafana', 'Linux']
+            }
+        ];
+
         // ==========================================
         // DETERMINISTIC PERSISTENCE & STORAGE ENGINE
         // (Clean Single-Master LocalStorage + Emergency Backup + IndexedDB)
@@ -1612,14 +2022,33 @@ pd.read_csv = safe_read_csv
                 }
             });
 
+            const baseCCModules = Array.isArray(s.ccModules) && s.ccModules.length > 0 ? s.ccModules : JSON.parse(JSON.stringify(defaultCCModules));
+            const baseCCExperiments = Array.isArray(s.ccExperiments) && s.ccExperiments.length > 0 ? s.ccExperiments : JSON.parse(JSON.stringify(defaultCCExperiments));
+            const baseCCTools = Array.isArray(s.ccTools) && s.ccTools.length > 0 ? s.ccTools : JSON.parse(JSON.stringify(defaultCCTools));
+            const baseCCProjects = Array.isArray(s.ccProjects) && s.ccProjects.length > 0 ? s.ccProjects : JSON.parse(JSON.stringify(defaultCCProjects));
+
             return {
+                activeSection: s.activeSection || 'portal',
+                activePortalTab: s.activePortalTab || 'home',
+                activeSubject: s.activeSubject || 'ds',
+                subjectTab: s.subjectTab || s.activeTab || 'home',
                 activeTab: s.activeTab || 'home',
                 expandedExpId: s.expandedExpId || (baseDefaults[0] ? baseDefaults[0].id : 1),
+                expandedCCExpId: s.expandedCCExpId || (baseCCExperiments[0] ? baseCCExperiments[0].id : null),
+                careersFilter: s.careersFilter || 'all',
+                skillsFilter: s.skillsFilter || 'all',
+                projectsFilter: s.projectsFilter || 'all',
+                certFilter: s.certFilter || 'all',
+                hackathonFilter: s.hackathonFilter || 'all',
                 profile: (s.profile && typeof s.profile === 'object') ? { ...defaultProfile, ...s.profile } : JSON.parse(JSON.stringify(defaultProfile)),
                 modules: baseModules,
                 experiments: baseDefaults,
                 tools: (Array.isArray(s.tools) && s.tools.length >= defaultTools.length) ? s.tools : JSON.parse(JSON.stringify(defaultTools)),
-                projects: (Array.isArray(s.projects) && s.projects.length >= defaultProjects.length) ? s.projects : JSON.parse(JSON.stringify(defaultProjects))
+                projects: (Array.isArray(s.projects) && s.projects.length >= defaultProjects.length) ? s.projects : JSON.parse(JSON.stringify(defaultProjects)),
+                ccModules: baseCCModules,
+                ccExperiments: baseCCExperiments,
+                ccTools: baseCCTools,
+                ccProjects: baseCCProjects
             };
         }
 
@@ -1673,18 +2102,33 @@ pd.read_csv = safe_read_csv
 
             // Clean default initial state
             return {
+                activeSection: 'portal',
+                activePortalTab: 'home',
+                activeSubject: 'ds',
+                subjectTab: 'home',
                 activeTab: 'home',
                 expandedExpId: 1,
+                expandedCCExpId: null,
+                careersFilter: 'all',
+                skillsFilter: 'all',
+                projectsFilter: 'all',
+                certFilter: 'all',
+                hackathonFilter: 'all',
                 profile: JSON.parse(JSON.stringify(defaultProfile)),
                 modules: JSON.parse(JSON.stringify(defaultModules)),
                 experiments: JSON.parse(JSON.stringify(defaultExperiments)),
                 tools: JSON.parse(JSON.stringify(defaultTools)),
-                projects: JSON.parse(JSON.stringify(defaultProjects))
+                projects: JSON.parse(JSON.stringify(defaultProjects)),
+                ccModules: JSON.parse(JSON.stringify(defaultCCModules)),
+                ccExperiments: JSON.parse(JSON.stringify(defaultCCExperiments)),
+                ccTools: JSON.parse(JSON.stringify(defaultCCTools)),
+                ccProjects: JSON.parse(JSON.stringify(defaultCCProjects))
             };
         }
 
         let state = loadBestSavedState();
         let expandedExpId = state.expandedExpId || (state.experiments && state.experiments[0] ? state.experiments[0].id : 1);
+        let expandedCCExpId = state.expandedCCExpId || (state.ccExperiments && state.ccExperiments[0] ? state.ccExperiments[0].id : null);
 
         // 3. Bidirectional Background Sync from IndexedDB (preserves uploaded PDFs and rich datasets safely)
         (async function syncFromIndexedDB() {
@@ -1782,8 +2226,18 @@ pd.read_csv = safe_read_csv
             let localJson = "";
             try {
                 const localState = {
+                    activeSection: state.activeSection,
+                    activePortalTab: state.activePortalTab,
+                    activeSubject: state.activeSubject,
+                    subjectTab: state.subjectTab,
                     activeTab: state.activeTab,
                     expandedExpId: state.expandedExpId,
+                    expandedCCExpId: state.expandedCCExpId,
+                    careersFilter: state.careersFilter,
+                    skillsFilter: state.skillsFilter,
+                    projectsFilter: state.projectsFilter,
+                    certFilter: state.certFilter,
+                    hackathonFilter: state.hackathonFilter,
                     profile: state.profile,
                     modules: (state.modules || []).map(m => {
                         const { pdfData, ...meta } = m;
@@ -1791,7 +2245,14 @@ pd.read_csv = safe_read_csv
                     }),
                     experiments: state.experiments,
                     tools: state.tools,
-                    projects: state.projects
+                    projects: state.projects,
+                    ccModules: (state.ccModules || []).map(m => {
+                        const { pdfData, ...meta } = m;
+                        return { ...meta, hasPdf: !!pdfData };
+                    }),
+                    ccExperiments: state.ccExperiments || [],
+                    ccTools: state.ccTools || [],
+                    ccProjects: state.ccProjects || []
                 };
                 localJson = JSON.stringify(localState);
                 localStorage.setItem(PRIMARY_STORAGE_KEY, localJson);
@@ -1907,42 +2368,195 @@ pd.read_csv = safe_read_csv
             }, 3500);
         }
 
-        function switchTab(tabId, shouldSave = true) {
-            state.activeTab = tabId;
-            if (shouldSave) saveState();
+        function toggleSubjectsDropdown(event) {
+            if (event) event.stopPropagation();
+            const menu = document.getElementById('subjects-dropdown-menu');
+            const chev = document.getElementById('subjects-chevron');
+            if (!menu) return;
+            const isHidden = menu.classList.contains('hidden');
+            if (isHidden) {
+                menu.classList.remove('hidden');
+                if (chev) chev.style.transform = 'rotate(180deg)';
+            } else {
+                menu.classList.add('hidden');
+                if (chev) chev.style.transform = 'rotate(0deg)';
+            }
+        }
 
-            document.querySelectorAll('.nav-link').forEach(el => {
-                el.classList.remove('bg-gradient-to-r', 'from-teal-400', 'to-emerald-400', 'text-slate-950', 'font-bold', 'shadow-lg');
-                el.classList.add('hover:bg-teal-500/10', 'hover:text-white', 'text-slate-400', 'font-medium');
+        function closeSubjectsDropdown() {
+            const menu = document.getElementById('subjects-dropdown-menu');
+            const chev = document.getElementById('subjects-chevron');
+            if (menu) menu.classList.add('hidden');
+            if (chev) chev.style.transform = 'rotate(0deg)';
+        }
+
+        document.addEventListener('click', function(e) {
+            const wrapper = document.getElementById('subjects-dropdown-wrapper');
+            if (wrapper && !wrapper.contains(e.target)) {
+                closeSubjectsDropdown();
+            }
+        });
+
+        function toggleMobileNav(forceState) {
+            const drawer = document.getElementById('mobile-nav-drawer');
+            if (!drawer) return;
+            if (typeof forceState === 'boolean') {
+                drawer.classList.toggle('hidden', !forceState);
+            } else {
+                drawer.classList.toggle('hidden');
+            }
+        }
+
+        function updateTopNavHighlight() {
+            const btns = document.querySelectorAll('.top-nav-btn');
+            btns.forEach(btn => {
+                btn.classList.remove('bg-gradient-to-r', 'from-teal-400', 'to-emerald-400', 'text-slate-950', 'font-bold', 'shadow-md');
+                if (btn.id === 'top-nav-home') {
+                    btn.classList.add('bg-teal-500/10', 'text-teal-300', 'border', 'border-teal-500/30');
+                } else {
+                    btn.classList.add('text-slate-300', 'hover:text-white', 'hover:bg-teal-500/10', 'font-semibold');
+                }
             });
-            const activeEl = document.getElementById(`nav-${tabId}`);
-            if (activeEl) {
-                activeEl.classList.add('bg-gradient-to-r', 'from-teal-400', 'to-emerald-400', 'text-slate-950', 'font-bold', 'shadow-lg');
-                activeEl.classList.remove('hover:bg-teal-500/10', 'text-slate-400', 'font-medium');
+
+            let activeBtnId = 'top-nav-home';
+            if (state.activeSection === 'subject') {
+                activeBtnId = 'top-nav-subjects';
+            } else if (state.activePortalTab && state.activePortalTab !== 'home') {
+                activeBtnId = 'top-nav-' + state.activePortalTab;
             }
 
+            const activeBtn = document.getElementById(activeBtnId);
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-teal-500/10', 'text-teal-300', 'text-slate-300', 'hover:bg-teal-500/10', 'border', 'border-teal-500/30');
+                activeBtn.classList.add('bg-gradient-to-r', 'from-teal-400', 'to-emerald-400', 'text-slate-950', 'font-bold', 'shadow-md');
+            }
+        }
+
+        function navigatePortal(portalTab, shouldSave = true) {
+            closeSubjectsDropdown();
+            const searchEl = document.getElementById('global-search');
+            if (searchEl) searchEl.value = '';
+            state.activeSection = 'portal';
+            state.activePortalTab = portalTab || 'home';
+            if (shouldSave) saveState();
+            updateTopNavHighlight();
             renderContent();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function openSubject(subjectId, subTab = 'home', shouldSave = true) {
+            closeSubjectsDropdown();
+            const searchEl = document.getElementById('global-search');
+            if (searchEl) searchEl.value = '';
+            state.activeSection = 'subject';
+            state.activeSubject = subjectId || 'ds';
+            state.subjectTab = subTab || 'home';
+            state.activeTab = state.subjectTab;
+            if (shouldSave) saveState();
+            updateTopNavHighlight();
+            renderContent();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function switchSubjectTab(tabId, shouldSave = true) {
+            state.activeSection = 'subject';
+            state.subjectTab = tabId;
+            state.activeTab = tabId;
+            if (shouldSave) saveState();
+            updateTopNavHighlight();
+            renderContent();
+        }
+
+        // Backward-compatible tab switcher used inside Data Science views
+        function switchTab(tabId, shouldSave = true) {
+            if (state.activeSection === 'subject') {
+                switchSubjectTab(tabId, shouldSave);
+            } else {
+                openSubject(state.activeSubject || 'ds', tabId, shouldSave);
+            }
+        }
+
+        function renderSubjectSubNav() {
+            const isCC = state.activeSubject === 'cc';
+            const modCount = isCC ? (state.ccModules ? state.ccModules.length : 0) : (state.modules ? state.modules.length : 5);
+            const expCount = isCC ? (state.ccExperiments ? state.ccExperiments.length : 0) : (state.experiments ? state.experiments.length : 10);
+            const toolCount = isCC ? (state.ccTools ? state.ccTools.length : 0) : (state.tools ? state.tools.length : 10);
+            const projCount = isCC ? (state.ccProjects ? state.ccProjects.length : 0) : (state.projects ? state.projects.length : 2);
+            const cur = state.subjectTab || 'home';
+
+            const tabBtn = (id, icon, label, count) => {
+                const isActive = cur === id;
+                const activeCls = isCC
+                    ? 'bg-gradient-to-r from-sky-400 to-cyan-400 text-slate-950 font-bold shadow-md'
+                    : 'bg-gradient-to-r from-teal-400 to-emerald-400 text-slate-950 font-bold shadow-md';
+                const idleCls = 'bg-[#020617] text-slate-300 hover:text-white border border-teal-500/20 font-semibold';
+                const badgeStr = (typeof count === 'number') ? ` <span class="text-[10px] font-mono opacity-80">(${count})</span>` : '';
+                return `<button onclick="switchSubjectTab('${id}')" class="px-3.5 py-2 rounded-xl text-xs flex items-center gap-1.5 transition ${isActive ? activeCls : idleCls}">
+                    <i class="fa-solid ${icon} text-xs"></i>
+                    <span>${label}${badgeStr}</span>
+                </button>`;
+            };
+
+            return `
+                <div class="bg-[#070b19] p-4 rounded-2xl border ${isCC ? 'border-sky-500/30' : 'border-teal-500/25'} shadow-lg mb-6 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-2.5">
+                            <button onclick="navigatePortal('home')" class="px-2.5 py-1.5 rounded-xl bg-[#020617] border border-teal-500/20 text-slate-400 hover:text-white text-xs flex items-center gap-1.5 transition" title="Back to Poojitha Digital Library Home">
+                                <i class="fa-solid fa-arrow-left text-[10px]"></i>
+                                <span>Library</span>
+                            </button>
+                            <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl ${isCC ? 'bg-sky-500/10 border border-sky-500/30 text-sky-300' : 'bg-teal-500/10 border border-teal-500/30 text-teal-300'} text-xs font-extrabold">
+                                <i class="fa-solid ${isCC ? 'fa-cloud' : 'fa-chart-line'}"></i>
+                                <span>${isCC ? 'Cloud Computing' : 'Data Science'}</span>
+                            </div>
+                        </div>
+                        <button onclick="openSubject('${isCC ? 'ds' : 'cc'}', 'home')" class="px-3 py-1.5 rounded-xl bg-[#020617] hover:bg-teal-500/10 border ${isCC ? 'border-teal-500/30 text-teal-300' : 'border-sky-500/30 text-sky-300'} text-[11px] font-semibold flex items-center gap-1.5 transition">
+                            <i class="fa-solid fa-repeat text-[10px]"></i>
+                            <span>Switch to ${isCC ? 'Data Science' : 'Cloud Computing'}</span>
+                        </button>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-teal-500/15">
+                        ${tabBtn('home', 'fa-house', 'Overview')}
+                        ${tabBtn('modules', 'fa-book-bookmark', 'Modules', modCount)}
+                        ${tabBtn('experiments', 'fa-flask-vial', 'Experiments Hub', expCount)}
+                        ${tabBtn('tools', 'fa-toolbox', 'Tools', toolCount)}
+                        ${tabBtn('projects', 'fa-diagram-project', 'Projects', projCount)}
+                    </div>
+                </div>
+            `;
         }
 
         function renderContent() {
             const container = document.getElementById('main-content-area');
             if (!container) return;
 
-            if (state.activeTab === 'home') container.innerHTML = renderHomeView();
-            else if (state.activeTab === 'modules') container.innerHTML = renderModulesView();
-            else if (state.activeTab === 'experiments') container.innerHTML = renderVerticalExperimentsView();
-            else if (state.activeTab === 'tools') container.innerHTML = renderToolsView();
-            else if (state.activeTab === 'projects') container.innerHTML = renderProjectsView();
+            updateTopNavHighlight();
 
-            const modBadge = document.getElementById('module-count-badge');
-            if (modBadge) modBadge.innerText = state.modules ? state.modules.length : 0;
-
-            const expBadge = document.getElementById('experiment-count-badge');
-            if (expBadge) expBadge.innerText = state.experiments ? state.experiments.length : 0;
-            const toolsBadge = document.getElementById('tools-count-badge');
-            if (toolsBadge) toolsBadge.innerText = state.tools ? state.tools.length : 10;
-            const projectsBadge = document.getElementById('projects-count-badge');
-            if (projectsBadge) projectsBadge.innerText = state.projects ? state.projects.length : 2;
+            if (state.activeSection === 'subject') {
+                const subNav = renderSubjectSubNav();
+                const tab = state.subjectTab || 'home';
+                if (state.activeSubject === 'cc') {
+                    if (tab === 'home') container.innerHTML = subNav + renderCCOverview();
+                    else if (tab === 'modules') container.innerHTML = subNav + renderCCModulesView();
+                    else if (tab === 'experiments') container.innerHTML = subNav + renderCCExperimentsView();
+                    else if (tab === 'tools') container.innerHTML = subNav + renderCCToolsView();
+                    else if (tab === 'projects') container.innerHTML = subNav + renderCCProjectsView();
+                } else {
+                    if (tab === 'home') container.innerHTML = subNav + renderHomeView();
+                    else if (tab === 'modules') container.innerHTML = subNav + renderModulesView();
+                    else if (tab === 'experiments') container.innerHTML = subNav + renderVerticalExperimentsView();
+                    else if (tab === 'tools') container.innerHTML = subNav + renderToolsView();
+                    else if (tab === 'projects') container.innerHTML = subNav + renderProjectsView();
+                }
+            } else {
+                const pTab = state.activePortalTab || 'home';
+                if (pTab === 'home') container.innerHTML = renderPortalHomeView();
+                else if (pTab === 'hackathons') container.innerHTML = renderHackathonsView();
+                else if (pTab === 'projects') container.innerHTML = renderPortalProjectsView();
+                else if (pTab === 'skills') container.innerHTML = renderSkillsView();
+                else if (pTab === 'certifications') container.innerHTML = renderCertificationsView();
+                else if (pTab === 'careers') container.innerHTML = renderCareersView();
+            }
 
             updateProfileUI();
         }
@@ -1963,7 +2577,15 @@ pd.read_csv = safe_read_csv
             if (idName) idName.innerText = state.profile.name;
             if (idRoll) idRoll.innerText = state.profile.roll;
             if (idSec) idSec.innerText = state.profile.section;
-            if (idSub) idSub.innerText = state.profile.subject;
+            if (idSub) {
+                if (state.activeSection === 'subject' && state.activeSubject === 'cc') {
+                    idSub.innerText = 'Cloud Computing';
+                } else if (state.activeSection === 'subject' && state.activeSubject === 'ds') {
+                    idSub.innerText = state.profile.subject || 'Data Science';
+                } else {
+                    idSub.innerText = 'Poojitha Digital Library';
+                }
+            }
             if (idProf) idProf.innerText = state.profile.prof;
             if (idUniv) idUniv.innerText = state.profile.univ;
 
@@ -3112,7 +3734,732 @@ except Exception:
             const url = 'flipbook.html?pdf=' + encodeURIComponent(pdfName) + '&title=' + encodeURIComponent(title);
             window.open(url, '_blank');
         }
-                function handleSearch(query) {
+        // ==========================================
+        // POOJITHA DIGITAL LIBRARY - PORTAL VIEWS
+        // ==========================================
+        function renderPortalHomeView() {
+            const dsMods = state.modules ? state.modules.length : 5;
+            const dsExps = state.experiments ? state.experiments.length : 10;
+            const ccMods = state.ccModules ? state.ccModules.length : 0;
+            const ccExps = state.ccExperiments ? state.ccExperiments.length : 0;
+
+            return `
+                <div class="space-y-8">
+                    <!-- Main Library Hero -->
+                    <div class="bg-gradient-to-r from-teal-950/60 via-[#070b19] to-emerald-950/50 p-8 rounded-3xl border border-teal-500/30 shadow-2xl relative overflow-hidden">
+                        <div class="absolute -right-10 -bottom-10 text-teal-500/10 font-bold text-9xl pointer-events-none"><i class="fa-solid fa-book-open-reader"></i></div>
+                        <div class="relative z-10 max-w-2xl">
+                            <span class="px-3 py-1 bg-teal-500/10 border border-teal-500/30 text-teal-400 rounded-full text-[11px] font-bold tracking-wider uppercase">Mohan Babu University • 2028 Batch</span>
+                            <h1 class="text-2xl font-extrabold text-white mt-3 tracking-tight">Poojitha Digital Library</h1>
+                            <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                                Welcome to <span class="text-teal-400 font-bold">Poojitha Digital Library</span>, <span class="text-white font-semibold">${state.profile.name}</span> (${state.profile.roll}).
+                                Explore your academic subjects (<span class="text-sky-400 font-semibold">Cloud Computing</span> &amp; <span class="text-teal-400 font-semibold">Data Science</span>), Hackathons, Projects, Skills Learn, Certifications, and Careers in one unified platform.
+                            </p>
+                            <div class="flex flex-wrap gap-3 mt-6">
+                                <button onclick="openSubject('cc', 'home')" class="bg-gradient-to-r from-sky-400 to-cyan-400 text-slate-950 font-extrabold px-5 py-2.5 rounded-xl text-xs flex items-center space-x-2 shadow-lg hover:opacity-90 transition">
+                                    <i class="fa-solid fa-cloud"></i>
+                                    <span>Open Cloud Computing</span>
+                                </button>
+                                <button onclick="openSubject('ds', 'home')" class="bg-gradient-to-r from-teal-400 to-emerald-400 text-slate-950 font-extrabold px-5 py-2.5 rounded-xl text-xs flex items-center space-x-2 shadow-lg hover:opacity-90 transition">
+                                    <i class="fa-solid fa-chart-line"></i>
+                                    <span>Open Data Science</span>
+                                </button>
+                                <button onclick="navigatePortal('careers')" class="bg-[#020617] text-rose-300 font-bold px-5 py-2.5 rounded-xl text-xs flex items-center space-x-2 border border-rose-500/30 hover:bg-rose-500/10 transition">
+                                    <i class="fa-solid fa-briefcase"></i>
+                                    <span>Explore Careers</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Subjects Showcase -->
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h2 class="text-sm font-extrabold text-white uppercase tracking-wider flex items-center gap-2">
+                                <i class="fa-solid fa-layer-group text-teal-400"></i>
+                                <span>Subjects</span>
+                            </h2>
+                            <span class="text-[11px] text-slate-400 font-mono">2 Active Subjects</span>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Cloud Computing Subject Card -->
+                            <div onclick="openSubject('cc', 'home')" class="bg-[#070b19] p-6 rounded-3xl border border-sky-500/30 shadow-xl cursor-pointer hover:border-sky-400/40 transition flex flex-col justify-between space-y-5">
+                                <div>
+                                    <div class="flex items-center justify-between">
+                                        <div class="w-12 h-12 rounded-2xl bg-sky-500/10 border border-sky-500/30 text-sky-400 flex items-center justify-center text-lg">
+                                            <i class="fa-solid fa-cloud"></i>
+                                        </div>
+                                        <span class="px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-300 text-[10px] font-bold uppercase tracking-wider">Subject 01</span>
+                                    </div>
+                                    <h3 class="text-base font-extrabold text-white mt-4">Cloud Computing</h3>
+                                    <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Structured digital lab workspace for Cloud Computing syllabus modules (3D Flipbook &amp; PDFs), hands-on lab experiments, cloud tools, and architecture projects.</p>
+                                </div>
+                                <div class="pt-4 border-t border-sky-500/20 flex items-center justify-between">
+                                    <span class="text-[11px] font-mono text-sky-400">${ccMods} Modules • ${ccExps} Experiments</span>
+                                    <span class="text-xs font-bold text-sky-300 flex items-center gap-1.5"><span>Open Subject</span><i class="fa-solid fa-arrow-right text-[11px]"></i></span>
+                                </div>
+                            </div>
+
+                            <!-- Data Science Subject Card -->
+                            <div onclick="openSubject('ds', 'home')" class="bg-[#070b19] p-6 rounded-3xl border border-teal-500/30 shadow-xl cursor-pointer hover:border-teal-400/40 transition flex flex-col justify-between space-y-5">
+                                <div>
+                                    <div class="flex items-center justify-between">
+                                        <div class="w-12 h-12 rounded-2xl bg-teal-500/10 border border-teal-500/30 text-teal-400 flex items-center justify-center text-lg">
+                                            <i class="fa-solid fa-chart-line"></i>
+                                        </div>
+                                        <span class="px-3 py-1 rounded-full bg-teal-500/10 border border-teal-500/30 text-teal-300 text-[10px] font-bold uppercase tracking-wider">Subject 02</span>
+                                    </div>
+                                    <h3 class="text-base font-extrabold text-white mt-4">Data Science</h3>
+                                    <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Complete Data Science Digital Library with 3D Flipbook modules, 10 lab experiments, interactive Pyodide Python compiler, live visual charts, and tools.</p>
+                                </div>
+                                <div class="pt-4 border-t border-teal-500/20 flex items-center justify-between">
+                                    <span class="text-[11px] font-mono text-teal-400">${dsMods} Modules • ${dsExps} Experiments</span>
+                                    <span class="text-xs font-bold text-teal-300 flex items-center gap-1.5"><span>Open Subject</span><i class="fa-solid fa-arrow-right text-[11px]"></i></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Library Sections Quick Cards -->
+                    <div class="space-y-4">
+                        <h2 class="text-sm font-extrabold text-white uppercase tracking-wider flex items-center gap-2">
+                            <i class="fa-solid fa-compass text-emerald-400"></i>
+                            <span>Explore Portal Sections</span>
+                        </h2>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div onclick="navigatePortal('hackathons')" class="bg-[#070b19] p-5 rounded-2xl border border-teal-500/20 shadow-lg cursor-pointer hover:border-amber-400/40 transition">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-bold text-slate-400 uppercase">Hackathons</span>
+                                    <div class="w-8 h-8 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center"><i class="fa-solid fa-trophy"></i></div>
+                                </div>
+                                <p class="text-xl font-extrabold text-white mt-3">${defaultHackathons.length}</p>
+                                <p class="text-[10px] text-amber-400 mt-1">National &amp; cloud challenges</p>
+                            </div>
+                            <div onclick="navigatePortal('projects')" class="bg-[#070b19] p-5 rounded-2xl border border-teal-500/20 shadow-lg cursor-pointer hover:border-cyan-400/40 transition">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-bold text-slate-400 uppercase">Projects</span>
+                                    <div class="w-8 h-8 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center"><i class="fa-solid fa-diagram-project"></i></div>
+                                </div>
+                                <p class="text-xl font-extrabold text-white mt-3">${defaultPortfolioProjects.length}</p>
+                                <p class="text-[10px] text-cyan-400 mt-1">Cloud, Data Science &amp; Web</p>
+                            </div>
+                            <div onclick="navigatePortal('skills')" class="bg-[#070b19] p-5 rounded-2xl border border-teal-500/20 shadow-lg cursor-pointer hover:border-emerald-400/40 transition">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-bold text-slate-400 uppercase">Skills Learn</span>
+                                    <div class="w-8 h-8 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center"><i class="fa-solid fa-graduation-cap"></i></div>
+                                </div>
+                                <p class="text-xl font-extrabold text-white mt-3">${defaultSkills.length}</p>
+                                <p class="text-[10px] text-emerald-400 mt-1">Structured learning roadmaps</p>
+                            </div>
+                            <div onclick="navigatePortal('certifications')" class="bg-[#070b19] p-5 rounded-2xl border border-teal-500/20 shadow-lg cursor-pointer hover:border-indigo-400/40 transition">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-bold text-slate-400 uppercase">Certifications</span>
+                                    <div class="w-8 h-8 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center"><i class="fa-solid fa-certificate"></i></div>
+                                </div>
+                                <p class="text-xl font-extrabold text-white mt-3">${defaultCertifications.length}</p>
+                                <p class="text-[10px] text-indigo-400 mt-1">AWS, Azure, GCP &amp; Data</p>
+                            </div>
+                            <div onclick="navigatePortal('careers')" class="bg-[#070b19] p-5 rounded-2xl border border-teal-500/20 shadow-lg cursor-pointer hover:border-rose-400/40 transition md:col-span-2">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-bold text-slate-400 uppercase">Careers — Internships &amp; Job Roles</span>
+                                    <div class="w-8 h-8 rounded-xl bg-rose-500/10 text-rose-400 flex items-center justify-center"><i class="fa-solid fa-briefcase"></i></div>
+                                </div>
+                                <p class="text-xl font-extrabold text-white mt-3">${defaultInternships.length} Internships • ${defaultJobRoles.length} Job Roles</p>
+                                <p class="text-[10px] text-rose-400 mt-1">Includes detailed descriptions &amp; technologies for every job role</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function setPortalFilter(key, val) {
+            state[key] = val;
+            saveState();
+            renderContent();
+        }
+
+        function renderHackathonsView() {
+            const filter = state.hackathonFilter || 'all';
+            const domains = ['all', 'Data Science & Civic Tech', 'Cloud Computing', 'Cloud & AI', 'Campus Hackathon'];
+            const items = filter === 'all' ? defaultHackathons : defaultHackathons.filter(h => h.domain === filter);
+
+            return `
+                <div class="space-y-6">
+                    <div class="bg-[#070b19] p-6 rounded-3xl border border-teal-500/25 shadow-xl flex flex-col gap-4">
+                        <div>
+                            <h2 class="text-base font-extrabold text-white"><i class="fa-solid fa-trophy text-amber-400 mr-2"></i> Hackathons Hub</h2>
+                            <p class="text-xs text-slate-400 mt-1">National, cloud, and campus innovation hackathons curated for Cloud Computing &amp; Data Science builders.</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            ${domains.map(d => `
+                                <button onclick="setPortalFilter('hackathonFilter', '${d}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition ${filter === d ? 'bg-gradient-to-r from-teal-400 to-emerald-400 text-slate-950 font-bold' : 'bg-[#020617] text-slate-300 border border-teal-500/20 hover:text-white'}">
+                                    ${d === 'all' ? 'All Hackathons' : d}
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        ${items.map(h => `
+                            <div class="bg-[#070b19] p-6 rounded-3xl border border-teal-500/20 shadow-xl flex flex-col justify-between space-y-4 hover:border-amber-400/40 transition">
+                                <div>
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-[10px] font-bold uppercase">${h.domain}</span>
+                                        <span class="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/20">${h.status}</span>
+                                    </div>
+                                    <h3 class="text-sm font-extrabold text-white mt-3.5 flex items-center gap-2">
+                                        <i class="fa-solid ${h.icon} text-amber-400"></i>
+                                        <span>${h.title}</span>
+                                    </h3>
+                                    <p class="text-[11px] font-semibold text-teal-400 mt-1">${h.theme}</p>
+                                    <p class="text-xs text-slate-400 mt-2 leading-relaxed">${h.desc}</p>
+                                </div>
+                                <div class="pt-3 border-t border-teal-500/15 flex flex-wrap gap-1.5">
+                                    ${h.technologies.map(t => `<span class="px-2.5 py-1 rounded-lg bg-[#020617] border border-teal-500/20 text-[10px] font-mono text-slate-300">${t}</span>`).join('')}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderPortalProjectsView() {
+            const filter = state.projectsFilter || 'all';
+            const tracks = ['all', 'Cloud Computing', 'Data Science', 'Fullstack / Web'];
+            const items = filter === 'all' ? defaultPortfolioProjects : defaultPortfolioProjects.filter(p => p.track === filter);
+
+            return `
+                <div class="space-y-6">
+                    <div class="bg-[#070b19] p-6 rounded-3xl border border-teal-500/25 shadow-xl flex flex-col gap-4">
+                        <div>
+                            <h2 class="text-base font-extrabold text-white"><i class="fa-solid fa-diagram-project text-cyan-400 mr-2"></i> Projects Portfolio</h2>
+                            <p class="text-xs text-slate-400 mt-1">Featured Cloud Computing, Data Science, and Fullstack engineering projects by ${state.profile.name}.</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            ${tracks.map(t => `
+                                <button onclick="setPortalFilter('projectsFilter', '${t}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition ${filter === t ? 'bg-gradient-to-r from-teal-400 to-emerald-400 text-slate-950 font-bold' : 'bg-[#020617] text-slate-300 border border-teal-500/20 hover:text-white'}">
+                                    ${t === 'all' ? 'All Projects' : t}
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        ${items.map(proj => `
+                            <div class="bg-[#070b19] p-6 rounded-3xl border border-teal-500/20 shadow-xl flex flex-col justify-between space-y-4 hover:border-cyan-400/40 transition">
+                                <div>
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="px-2.5 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-[10px] font-bold uppercase">${proj.track}</span>
+                                        ${proj.github ? `<a href="${proj.github}" target="_blank" class="text-slate-300 hover:text-cyan-400 text-xs font-semibold flex items-center space-x-1.5 bg-slate-800 px-3 py-1 rounded-lg border border-slate-700 transition"><i class="fa-brands fa-github"></i><span>Repository</span></a>` : ''}
+                                    </div>
+                                    <h3 class="text-sm font-extrabold text-white mt-3.5">${proj.name}</h3>
+                                    <p class="text-[11px] text-amber-400 font-mono mt-0.5">${proj.category}</p>
+                                    <p class="text-xs text-slate-400 mt-2 leading-relaxed">${proj.desc}</p>
+                                </div>
+                                <div class="pt-3 border-t border-teal-500/15 flex flex-wrap gap-1.5">
+                                    ${proj.technologies.map(tech => `<span class="px-2.5 py-1 rounded-lg bg-[#020617] border border-cyan-500/20 text-[10px] font-mono text-cyan-300">${tech}</span>`).join('')}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderSkillsView() {
+            const filter = state.skillsFilter || 'all';
+            const tracks = ['all', 'Cloud Computing', 'Data Science', 'Core Programming'];
+            const items = filter === 'all' ? defaultSkills : defaultSkills.filter(s => s.track === filter);
+
+            return `
+                <div class="space-y-6">
+                    <div class="bg-[#070b19] p-6 rounded-3xl border border-teal-500/25 shadow-xl flex flex-col gap-4">
+                        <div>
+                            <h2 class="text-base font-extrabold text-white"><i class="fa-solid fa-graduation-cap text-emerald-400 mr-2"></i> Skills Learn</h2>
+                            <p class="text-xs text-slate-400 mt-1">Structured technical skill tracks across Cloud Computing, Data Science, Machine Learning, and Core Engineering.</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            ${tracks.map(t => `
+                                <button onclick="setPortalFilter('skillsFilter', '${t}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition ${filter === t ? 'bg-gradient-to-r from-teal-400 to-emerald-400 text-slate-950 font-bold' : 'bg-[#020617] text-slate-300 border border-teal-500/20 hover:text-white'}">
+                                    ${t === 'all' ? 'All Tracks' : t}
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        ${items.map(sk => `
+                            <div class="bg-[#070b19] p-6 rounded-3xl border border-teal-500/20 shadow-xl flex flex-col justify-between space-y-4 hover:border-emerald-400/40 transition">
+                                <div>
+                                    <div class="flex items-center justify-between gap-2">
+                                        <div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-center justify-center">
+                                            <i class="fa-solid ${sk.icon}"></i>
+                                        </div>
+                                        <div class="flex items-center gap-2">
+                                            <span class="px-2.5 py-1 rounded-full bg-teal-500/10 border border-teal-500/30 text-teal-300 text-[10px] font-bold">${sk.track}</span>
+                                            <span class="px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-[10px] font-mono">${sk.level}</span>
+                                        </div>
+                                    </div>
+                                    <h3 class="text-sm font-extrabold text-white mt-3.5">${sk.name}</h3>
+                                    <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">${sk.desc}</p>
+                                </div>
+                                <div class="pt-3 border-t border-teal-500/15">
+                                    <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">Key Topics</p>
+                                    <div class="flex flex-wrap gap-1.5">
+                                        ${sk.topics.map(tp => `<span class="px-2.5 py-1 rounded-lg bg-[#020617] border border-emerald-500/20 text-[10px] font-mono text-emerald-300">${tp}</span>`).join('')}
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderCertificationsView() {
+            const filter = state.certFilter || 'all';
+            const tracks = ['all', 'Cloud Computing', 'Data Science & AI'];
+            const items = filter === 'all' ? defaultCertifications : defaultCertifications.filter(c => c.track === filter);
+
+            return `
+                <div class="space-y-6">
+                    <div class="bg-[#070b19] p-6 rounded-3xl border border-teal-500/25 shadow-xl flex flex-col gap-4">
+                        <div>
+                            <h2 class="text-base font-extrabold text-white"><i class="fa-solid fa-certificate text-indigo-400 mr-2"></i> Certifications</h2>
+                            <p class="text-xs text-slate-400 mt-1">Industry-recognized Cloud Computing and Data Science certifications &amp; credential pathways.</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            ${tracks.map(t => `
+                                <button onclick="setPortalFilter('certFilter', '${t}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition ${filter === t ? 'bg-gradient-to-r from-teal-400 to-emerald-400 text-slate-950 font-bold' : 'bg-[#020617] text-slate-300 border border-teal-500/20 hover:text-white'}">
+                                    ${t === 'all' ? 'All Certifications' : t}
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        ${items.map(cert => `
+                            <div class="bg-[#070b19] p-6 rounded-3xl border border-teal-500/20 shadow-xl flex flex-col justify-between space-y-4 hover:border-indigo-400/40 transition">
+                                <div>
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/30 text-indigo-300 text-[10px] font-bold uppercase">${cert.track}</span>
+                                        <span class="px-2.5 py-1 rounded-full bg-teal-500/10 border border-teal-500/20 text-teal-300 text-[10px] font-mono">${cert.level}</span>
+                                    </div>
+                                    <h3 class="text-sm font-extrabold text-white mt-3.5">${cert.title}</h3>
+                                    <p class="text-[11px] font-semibold text-indigo-400 mt-0.5">${cert.provider} • ${cert.status}</p>
+                                    <p class="text-xs text-slate-400 mt-2 leading-relaxed">${cert.desc}</p>
+                                </div>
+                                <div class="pt-3 border-t border-teal-500/15 flex flex-wrap gap-1.5">
+                                    ${cert.skills.map(sk => `<span class="px-2.5 py-1 rounded-lg bg-[#020617] border border-indigo-500/20 text-[10px] font-mono text-indigo-300">${sk}</span>`).join('')}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderCareersView() {
+            const filter = state.careersFilter || 'all';
+            const showInternships = filter === 'all' || filter === 'internships';
+            const showJobs = filter === 'all' || filter === 'jobs';
+
+            return `
+                <div class="space-y-8">
+                    <!-- Careers Header + Internships / Job Roles Sub-tabs -->
+                    <div class="bg-[#070b19] p-6 rounded-3xl border border-teal-500/25 shadow-xl flex flex-col gap-4">
+                        <div>
+                            <h2 class="text-base font-extrabold text-white"><i class="fa-solid fa-briefcase text-rose-400 mr-2"></i> Careers — Internships &amp; Job Roles</h2>
+                            <p class="text-xs text-slate-400 mt-1">Explore targeted Internships and industry Job Roles with clear descriptions and required technologies for Cloud Computing &amp; Data Science.</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="setPortalFilter('careersFilter', 'all')" class="px-4 py-2 rounded-xl text-xs font-semibold transition ${filter === 'all' ? 'bg-gradient-to-r from-teal-400 to-emerald-400 text-slate-950 font-bold shadow-md' : 'bg-[#020617] text-slate-300 border border-teal-500/20 hover:text-white'}">
+                                All Careers
+                            </button>
+                            <button onclick="setPortalFilter('careersFilter', 'internships')" class="px-4 py-2 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 ${filter === 'internships' ? 'bg-gradient-to-r from-teal-400 to-emerald-400 text-slate-950 font-bold shadow-md' : 'bg-[#020617] text-slate-300 border border-teal-500/20 hover:text-white'}">
+                                <i class="fa-solid fa-user-graduate text-xs"></i>
+                                <span>Internships (${defaultInternships.length})</span>
+                            </button>
+                            <button onclick="setPortalFilter('careersFilter', 'jobs')" class="px-4 py-2 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 ${filter === 'jobs' ? 'bg-gradient-to-r from-teal-400 to-emerald-400 text-slate-950 font-bold shadow-md' : 'bg-[#020617] text-slate-300 border border-teal-500/20 hover:text-white'}">
+                                <i class="fa-solid fa-laptop-code text-xs"></i>
+                                <span>Job Roles (${defaultJobRoles.length})</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    ${showInternships ? `
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <h3 class="text-sm font-extrabold text-white uppercase tracking-wider flex items-center gap-2">
+                                    <i class="fa-solid fa-user-graduate text-emerald-400"></i>
+                                    <span>Internships</span>
+                                </h3>
+                                <span class="text-[11px] font-mono text-emerald-400">${defaultInternships.length} Tracks</span>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                ${defaultInternships.map(intern => `
+                                    <div class="bg-[#070b19] p-6 rounded-3xl border border-teal-500/20 shadow-xl flex flex-col justify-between space-y-4 hover:border-emerald-400/40 transition">
+                                        <div>
+                                            <div class="flex items-center justify-between gap-2">
+                                                <span class="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-[10px] font-bold uppercase">${intern.domain}</span>
+                                                <span class="text-[10px] font-mono text-slate-400">${intern.duration}</span>
+                                            </div>
+                                            <h4 class="text-sm font-extrabold text-white mt-3.5">${intern.role}</h4>
+                                            <p class="text-xs text-slate-400 mt-2 leading-relaxed">${intern.desc}</p>
+                                        </div>
+                                        <div class="pt-3 border-t border-teal-500/15">
+                                            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">Technologies &amp; Skills</p>
+                                            <div class="flex flex-wrap gap-1.5">
+                                                ${intern.technologies.map(t => `<span class="px-2.5 py-1 rounded-lg bg-[#020617] border border-emerald-500/20 text-[10px] font-mono text-emerald-300">${t}</span>`).join('')}
+                                            </div>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    ` : ''}
+
+                    ${showJobs ? `
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <h3 class="text-sm font-extrabold text-white uppercase tracking-wider flex items-center gap-2">
+                                    <i class="fa-solid fa-laptop-code text-rose-400"></i>
+                                    <span>Job Roles (Description &amp; Technologies)</span>
+                                </h3>
+                                <span class="text-[11px] font-mono text-rose-400">${defaultJobRoles.length} Roles</span>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                ${defaultJobRoles.map(job => `
+                                    <div class="bg-[#070b19] p-6 rounded-3xl border border-teal-500/20 shadow-xl flex flex-col justify-between space-y-4 hover:border-rose-400/40 transition">
+                                        <div>
+                                            <div class="flex items-center justify-between gap-2">
+                                                <div class="flex items-center gap-2.5">
+                                                    <div class="w-9 h-9 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-400 flex items-center justify-center shrink-0">
+                                                        <i class="fa-solid ${job.icon}"></i>
+                                                    </div>
+                                                    <span class="px-2.5 py-1 rounded-full bg-rose-500/10 border border-rose-500/30 text-rose-300 text-[10px] font-bold uppercase">${job.domain}</span>
+                                                </div>
+                                                <span class="text-[10px] font-mono text-slate-400 bg-[#020617] px-2.5 py-1 rounded-lg border border-teal-500/20">${job.level}</span>
+                                            </div>
+                                            <h4 class="text-sm font-extrabold text-white mt-3.5">${job.title}</h4>
+                                            <div class="mt-2.5">
+                                                <p class="text-[10px] font-bold text-teal-400 uppercase tracking-wider mb-1">Description</p>
+                                                <p class="text-xs text-slate-300 leading-relaxed">${job.description}</p>
+                                            </div>
+                                        </div>
+                                        <div class="pt-3 border-t border-teal-500/15">
+                                            <p class="text-[10px] font-bold text-cyan-400 uppercase tracking-wider mb-2">Technologies</p>
+                                            <div class="flex flex-wrap gap-1.5">
+                                                ${job.technologies.map(tech => `<span class="px-2.5 py-1 rounded-lg bg-[#020617] border border-cyan-500/20 text-[10px] font-mono text-cyan-300">${tech}</span>`).join('')}
+                                            </div>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+        }
+
+        // ==========================================
+        // CLOUD COMPUTING SUBJECT VIEWS
+        // (Identical Structure to Data Science, Ready for Modules & Experiments)
+        // ==========================================
+        function renderCCOverview() {
+            const modCount = state.ccModules ? state.ccModules.length : 0;
+            const expCount = state.ccExperiments ? state.ccExperiments.length : 0;
+            const toolCount = state.ccTools ? state.ccTools.length : 0;
+            const projCount = state.ccProjects ? state.ccProjects.length : 0;
+
+            return `
+                <div class="space-y-8">
+                    <div class="bg-gradient-to-r from-sky-950/60 via-[#070b19] to-cyan-950/50 p-8 rounded-3xl border border-sky-500/30 shadow-2xl relative overflow-hidden">
+                        <div class="absolute -right-10 -bottom-10 text-teal-500/10 font-bold text-9xl pointer-events-none"><i class="fa-solid fa-cloud"></i></div>
+                        <div class="relative z-10 max-w-2xl">
+                            <span class="px-3 py-1 bg-sky-500/10 border border-sky-500/30 text-sky-400 rounded-full text-[11px] font-bold tracking-wider uppercase">Mohan Babu University • 2028 Batch</span>
+                            <h1 class="text-2xl font-extrabold text-white mt-3 tracking-tight">Cloud Computing Digital Library</h1>
+                            <p class="text-xs text-slate-300 mt-2 leading-relaxed">Welcome to the Cloud Computing Digital Library, <span class="text-sky-400 font-bold">${state.profile.name}</span> (${state.profile.roll}). This subject mirrors the Data Science structure for syllabus modules (3D Flipbooks &amp; PDFs), lab experiments, cloud tools, and projects.</p>
+                            <div class="flex flex-wrap gap-3 mt-6">
+                                <button onclick="switchSubjectTab('experiments')" class="bg-gradient-to-r from-sky-400 to-cyan-400 text-slate-950 font-extrabold px-5 py-2.5 rounded-xl text-xs flex items-center space-x-2 shadow-lg hover:opacity-90 transition">
+                                    <i class="fa-solid fa-flask-vial"></i>
+                                    <span>Open Experiments Hub</span>
+                                </button>
+                                <button onclick="switchSubjectTab('modules')" class="bg-[#020617] text-sky-300 font-bold px-5 py-2.5 rounded-xl text-xs flex items-center space-x-2 border border-sky-500/30 transition">
+                                    <i class="fa-solid fa-book-bookmark"></i>
+                                    <span>Browse Modules</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cloud Computing Summary Stats Cards -->
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                        <div onclick="switchSubjectTab('modules')" class="bg-[#070b19] p-5 rounded-2xl border border-sky-500/20 shadow-lg cursor-pointer hover:border-sky-400/40 transition">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold text-slate-400 uppercase">Modules</span>
+                                <div class="w-8 h-8 rounded-xl bg-sky-500/10 text-sky-400 flex items-center justify-center"><i class="fa-solid fa-book-bookmark"></i></div>
+                            </div>
+                            <p class="text-2xl font-extrabold text-white mt-3">${modCount}</p>
+                            <p class="text-[10px] text-sky-400 mt-1">Course syllabus &amp; PDFs</p>
+                        </div>
+                        <div onclick="switchSubjectTab('experiments')" class="bg-[#070b19] p-5 rounded-2xl border border-sky-500/20 shadow-lg cursor-pointer hover:border-emerald-400/40 transition">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold text-slate-400 uppercase">Experiments</span>
+                                <div class="w-8 h-8 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center"><i class="fa-solid fa-flask-vial"></i></div>
+                            </div>
+                            <p class="text-2xl font-extrabold text-white mt-3">${expCount}</p>
+                            <p class="text-[10px] text-emerald-400 mt-1">Lab experiments &amp; records</p>
+                        </div>
+                        <div onclick="switchSubjectTab('tools')" class="bg-[#070b19] p-5 rounded-2xl border border-sky-500/20 shadow-lg cursor-pointer hover:border-cyan-400/40 transition">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold text-slate-400 uppercase">Tools</span>
+                                <div class="w-8 h-8 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center"><i class="fa-solid fa-toolbox"></i></div>
+                            </div>
+                            <p class="text-2xl font-extrabold text-white mt-3">${toolCount}</p>
+                            <p class="text-[10px] text-cyan-400 mt-1">Cloud platforms &amp; CLI</p>
+                        </div>
+                        <div onclick="switchSubjectTab('projects')" class="bg-[#070b19] p-5 rounded-2xl border border-sky-500/20 shadow-lg cursor-pointer hover:border-amber-400/40 transition">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold text-slate-400 uppercase">Projects</span>
+                                <div class="w-8 h-8 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center"><i class="fa-solid fa-diagram-project"></i></div>
+                            </div>
+                            <p class="text-2xl font-extrabold text-white mt-3">${projCount}</p>
+                            <p class="text-[10px] text-amber-400 mt-1">Cloud repositories</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderCCModulesView() {
+            const mods = state.ccModules || [];
+            let html = `
+                <div class="space-y-6">
+                    <div class="flex justify-between items-center bg-[#070b19] p-6 rounded-3xl border border-sky-500/25 shadow-xl">
+                        <div>
+                            <h2 class="text-base font-extrabold text-white"><i class="fa-solid fa-book-bookmark text-sky-400 mr-2"></i> Cloud Computing Syllabus Modules (${mods.length} Modules)</h2>
+                            <p class="text-xs text-slate-400 mt-1">Read syllabus modules with the interactive 3D Flipbook or download official PDFs directly.</p>
+                        </div>
+                    </div>
+            `;
+
+            if (mods.length === 0) {
+                html += `
+                    <div class="bg-[#070b19] p-10 rounded-3xl border border-sky-500/25 shadow-xl text-center space-y-3">
+                        <div class="w-12 h-12 mx-auto rounded-2xl bg-sky-500/10 border border-sky-500/30 text-sky-400 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                        </div>
+                        <h3 class="text-sm font-extrabold text-white">Cloud Computing Modules Structure Ready</h3>
+                        <p class="text-xs text-slate-400 max-w-md mx-auto leading-relaxed">This section is configured with the exact 3D Flipbook &amp; PDF module card layout used in Data Science. Share your Cloud Computing modules &amp; PDFs whenever ready to populate them here.</p>
+                    </div>
+                `;
+            } else {
+                html += `<div class="grid grid-cols-1 md:grid-cols-2 gap-6">`;
+                mods.forEach(mod => {
+                    const pdfFile = mod.pdfName || ('CC_Module' + mod.id + '.pdf');
+                    html += `
+                        <div class="bg-[#070b19] p-6 rounded-3xl border border-sky-500/20 shadow-xl flex flex-col justify-between space-y-5 hover:border-sky-400/40 transition">
+                            <div>
+                                <div class="flex justify-between items-start">
+                                    <span class="px-3 py-1 bg-sky-500/10 text-sky-400 font-mono text-[10px] rounded-full border border-sky-500/30 font-bold uppercase tracking-wider">Module ${mod.id}</span>
+                                    ${mod.github ? `<a href="${mod.github}" target="_blank" class="text-slate-400 hover:text-sky-400 text-xs px-2.5 py-1 rounded-xl bg-slate-800/80 border border-slate-700 flex items-center space-x-1.5 transition" title="GitHub Repository"><i class="fa-brands fa-github text-sm"></i><span class="text-[11px] font-mono">Repo</span></a>` : ''}
+                                </div>
+                                <h3 class="text-sm font-extrabold text-white mt-3.5 leading-snug">${mod.title}</h3>
+                                <p class="text-xs text-slate-400 mt-2 leading-relaxed">${mod.desc}</p>
+                            </div>
+                            <div class="pt-4 border-t border-sky-500/20 flex flex-wrap gap-2 items-center justify-between">
+                                <span class="text-[11px] text-slate-400 font-mono truncate max-w-[140px] flex items-center"><i class="fa-solid fa-file-pdf text-rose-400 mr-1.5"></i>${pdfFile}</span>
+                                <div class="flex items-center space-x-2">
+                                    <button onclick="openFlipbook('${pdfFile}', '${mod.title.replace(/'/g, "\\'")}')" class="bg-gradient-to-r from-sky-400 to-cyan-400 text-slate-950 font-bold px-3.5 py-2 rounded-xl text-xs shadow-md hover:opacity-90 active:scale-95 transition flex items-center space-x-1.5">
+                                        <i class="fa-solid fa-book-open text-xs"></i>
+                                        <span>Read Flipbook</span>
+                                    </button>
+                                    <a href="${pdfFile}" download="${pdfFile}" class="bg-sky-500/10 hover:bg-sky-500/20 text-sky-300 font-semibold px-3 py-2 rounded-xl text-xs border border-sky-500/30 transition flex items-center space-x-1.5">
+                                        <i class="fa-solid fa-download text-xs"></i>
+                                        <span>Download</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+                html += `</div>`;
+            }
+
+            html += `</div>`;
+            return html;
+        }
+
+        function renderCCExperimentsView() {
+            const exps = state.ccExperiments || [];
+            let html = `
+                <div class="space-y-6">
+                    <div class="flex justify-between items-center bg-[#070b19] p-6 rounded-3xl border border-sky-500/25 shadow-xl">
+                        <div>
+                            <h2 class="text-base font-extrabold text-white"><i class="fa-solid fa-flask-vial text-sky-400 mr-2"></i> Cloud Computing Lab Experiments &amp; Workspace (${exps.length} Experiments)</h2>
+                            <p class="text-xs text-slate-400 mt-1">Curriculum experiments: Click any experiment to view sub-experiments, lab record PDFs, and practical commands.</p>
+                        </div>
+                    </div>
+            `;
+
+            if (exps.length === 0) {
+                html += `
+                    <div class="bg-[#070b19] p-10 rounded-3xl border border-sky-500/25 shadow-xl text-center space-y-3">
+                        <div class="w-12 h-12 mx-auto rounded-2xl bg-sky-500/10 border border-sky-500/30 text-sky-400 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-flask-vial"></i>
+                        </div>
+                        <h3 class="text-sm font-extrabold text-white">Cloud Computing Experiments Hub Ready</h3>
+                        <p class="text-xs text-slate-400 max-w-md mx-auto leading-relaxed">The accordion layout for Cloud Computing experiments, sub-experiments, 3D Flipbook manuals, and PDF downloads is ready. Send your experiments list to populate it here.</p>
+                    </div>
+                `;
+            } else {
+                html += `<div class="space-y-4">`;
+                exps.forEach((exp, expIdx) => {
+                    const isExpanded = exp.id === expandedCCExpId;
+                    const pdfFile = exp.pdfName || (`CC_Experiment${expIdx + 1}.pdf`);
+                    html += `
+                        <div class="bg-[#070b19] rounded-3xl border border-sky-500/25 shadow-xl overflow-hidden transition">
+                            <div onclick="toggleCCExperimentAccordion(${exp.id})" class="p-6 flex justify-between items-center cursor-pointer hover:bg-teal-500/5 transition">
+                                <div class="flex items-center space-x-3.5 min-w-0 pr-2">
+                                    <div class="w-10 h-10 rounded-2xl bg-sky-500/10 text-sky-400 flex items-center justify-center font-bold shrink-0">
+                                        <i class="fa-solid ${isExpanded ? 'fa-folder-open' : 'fa-folder'} text-base"></i>
+                                    </div>
+                                    <div class="truncate">
+                                        <h3 class="text-sm font-extrabold text-white truncate">${exp.title}</h3>
+                                        <p class="text-[10px] text-sky-400 font-mono mt-0.5 flex items-center space-x-2">
+                                            <span>${exp.subExperiments ? exp.subExperiments.length : 0} Sub-experiments</span>
+                                            <span>*</span>
+                                            <span class="text-cyan-400 font-semibold"><i class="fa-solid fa-file-pdf mr-1"></i>${pdfFile}</span>
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-2 shrink-0">
+                                    <button onclick="event.stopPropagation(); openFlipbook('${pdfFile}', '${exp.title.replace(/'/g, "\\'")}')" class="bg-gradient-to-r from-sky-400 to-cyan-400 text-slate-950 font-extrabold px-3 py-1.5 rounded-xl text-xs flex items-center space-x-1.5 shadow-md hover:opacity-90 transition">
+                                        <i class="fa-solid fa-book-open text-xs"></i>
+                                        <span class="hidden sm:inline">Read Flipbook</span>
+                                        <span class="sm:hidden">Flipbook</span>
+                                    </button>
+                                    <a href="${pdfFile}" download="${pdfFile}" onclick="event.stopPropagation();" class="text-sky-400 hover:text-white text-xs px-2.5 py-1.5 rounded-xl bg-sky-500/10 border border-sky-500/30 flex items-center space-x-1 transition">
+                                        <i class="fa-solid fa-download text-[11px]"></i>
+                                        <span class="text-[10px] font-mono">PDF</span>
+                                    </a>
+                                    <i class="fa-solid fa-chevron-${isExpanded ? 'up' : 'down'} text-slate-400 text-xs ml-1"></i>
+                                </div>
+                            </div>
+                            ${isExpanded ? `
+                                <div class="p-6 pt-0 space-y-3 border-t border-sky-500/20 bg-[#020617]/50">
+                                    <div class="p-4 bg-sky-500/10 border border-sky-500/20 rounded-2xl text-xs text-slate-300 mt-4">
+                                        <p class="leading-relaxed">${exp.desc || 'Cloud Computing Laboratory Experiment Manual'}</p>
+                                    </div>
+                                    ${(exp.subExperiments && exp.subExperiments.length > 0) ? exp.subExperiments.map(sub => `
+                                        <div class="bg-[#070b19] p-4 rounded-2xl border border-sky-500/20 flex items-center justify-between">
+                                            <span class="text-xs font-bold text-slate-200">${sub.name}</span>
+                                        </div>
+                                    `).join('') : '<p class="text-xs text-slate-400 py-3 text-center">No sub-experiments yet.</p>'}
+                                </div>
+                            ` : ''}
+                        </div>
+                    `;
+                });
+                html += `</div>`;
+            }
+
+            html += `</div>`;
+            return html;
+        }
+
+        function toggleCCExperimentAccordion(expId) {
+            expandedCCExpId = (expandedCCExpId === expId) ? null : expId;
+            state.expandedCCExpId = expandedCCExpId;
+            saveState();
+            renderContent();
+        }
+
+        function renderCCToolsView() {
+            const tools = state.ccTools || [];
+            let html = `
+                <div class="space-y-6">
+                    <div class="flex justify-between items-center bg-[#070b19] p-6 rounded-3xl border border-sky-500/25 shadow-xl">
+                        <div>
+                            <h2 class="text-base font-extrabold text-white"><i class="fa-solid fa-toolbox text-sky-400 mr-2"></i> Cloud Computing Ecosystem Tools (${tools.length} Tools)</h2>
+                            <p class="text-xs text-slate-400 mt-1">Cloud platforms, CLI tools, container engines, and infrastructure services.</p>
+                        </div>
+                    </div>
+            `;
+            if (tools.length === 0) {
+                html += `
+                    <div class="bg-[#070b19] p-10 rounded-3xl border border-sky-500/25 shadow-xl text-center space-y-3">
+                        <div class="w-12 h-12 mx-auto rounded-2xl bg-sky-500/10 border border-sky-500/30 text-sky-400 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-toolbox"></i>
+                        </div>
+                        <h3 class="text-sm font-extrabold text-white">Cloud Computing Tools Section Ready</h3>
+                        <p class="text-xs text-slate-400 max-w-md mx-auto">Ready to showcase Cloud Computing platforms and tools alongside your modules and experiments.</p>
+                    </div>
+                `;
+            } else {
+                html += `<div class="grid grid-cols-1 md:grid-cols-3 gap-4">`;
+                tools.forEach(tool => {
+                    html += `
+                        <div class="bg-[#070b19] p-5 rounded-2xl border border-sky-500/20 shadow-lg flex flex-col justify-between space-y-3">
+                            <div>
+                                <h4 class="text-xs font-extrabold text-white">${tool.name}</h4>
+                                <p class="text-[10px] text-slate-400 mt-1">${tool.desc}</p>
+                            </div>
+                            <span class="text-[10px] text-sky-400 font-mono bg-sky-500/10 px-2 py-0.5 rounded-full self-start border border-sky-500/20">${tool.category}</span>
+                        </div>
+                    `;
+                });
+                html += `</div>`;
+            }
+            html += `</div>`;
+            return html;
+        }
+
+        function renderCCProjectsView() {
+            const projects = state.ccProjects || [];
+            let html = `
+                <div class="space-y-6">
+                    <div class="flex justify-between items-center bg-[#070b19] p-6 rounded-3xl border border-sky-500/25 shadow-xl">
+                        <div>
+                            <h2 class="text-base font-extrabold text-white"><i class="fa-solid fa-diagram-project text-amber-400 mr-2"></i> Cloud Computing Projects (${projects.length} Repositories)</h2>
+                            <p class="text-xs text-slate-400 mt-1">Cloud-native architectures, serverless deployments, and distributed lab projects.</p>
+                        </div>
+                    </div>
+            `;
+            if (projects.length === 0) {
+                html += `
+                    <div class="bg-[#070b19] p-10 rounded-3xl border border-sky-500/25 shadow-xl text-center space-y-3">
+                        <div class="w-12 h-12 mx-auto rounded-2xl bg-sky-500/10 border border-sky-500/30 text-sky-400 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-diagram-project"></i>
+                        </div>
+                        <h3 class="text-sm font-extrabold text-white">Cloud Computing Projects Section Ready</h3>
+                        <p class="text-xs text-slate-400 max-w-md mx-auto">Ready for Cloud Computing lab and capstone project repositories.</p>
+                    </div>
+                `;
+            } else {
+                html += `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">`;
+                projects.forEach(proj => {
+                    html += `
+                        <div class="bg-[#070b19] p-6 rounded-2xl border border-sky-500/20 shadow-lg flex flex-col justify-between space-y-4">
+                            <div>
+                                <span class="px-2.5 py-0.5 bg-sky-500/10 text-sky-400 text-[10px] rounded-full border border-sky-500/30 font-mono font-bold">${proj.category}</span>
+                                <h4 class="text-sm font-extrabold text-white mt-3">${proj.name}</h4>
+                                <p class="text-xs text-slate-400 mt-1">${proj.desc}</p>
+                            </div>
+                        </div>
+                    `;
+                });
+                html += `</div>`;
+            }
+            html += `</div>`;
+            return html;
+        }
+
+        function handleSearch(query) {
             if (!query || query.trim() === '') {
                 renderContent();
                 return;
@@ -3122,32 +4469,80 @@ except Exception:
             if (!container) return;
 
             let html = `<div class="space-y-6"><h2 class="text-sm font-bold text-teal-400 uppercase tracking-wider">Search Results for: "${query}"</h2>`;
-            
-            const matchedExps = state.experiments.filter(e => e.title.toLowerCase().includes(query) || (e.subExperiments && e.subExperiments.some(s => s.name.toLowerCase().includes(query))));
+            let totalMatches = 0;
+
+            const matchedExps = (state.experiments || []).filter(e => e.title.toLowerCase().includes(query) || (e.subExperiments && e.subExperiments.some(s => s.name.toLowerCase().includes(query))));
             if (matchedExps.length > 0) {
-                html += `<div><h3 class="text-xs font-bold text-white mb-2">Experiments</h3><div class="space-y-2">`;
+                totalMatches += matchedExps.length;
+                html += `<div><h3 class="text-xs font-bold text-white mb-2">Data Science • Experiments</h3><div class="space-y-2">`;
                 matchedExps.forEach(e => {
-                    html += `<div class="bg-[#070b19] p-3 rounded-xl border border-teal-500/20 flex justify-between items-center"><span class="text-xs text-slate-200 font-semibold">${e.title}</span><button onclick="switchTab('experiments')" class="text-xs text-teal-400 hover:underline">View in Hub</button></div>`;
+                    html += `<div class="bg-[#070b19] p-3 rounded-xl border border-teal-500/20 flex justify-between items-center"><span class="text-xs text-slate-200 font-semibold">${e.title}</span><button onclick="openSubject('ds', 'experiments')" class="text-xs text-teal-400 hover:underline">View in Hub</button></div>`;
                 });
                 html += `</div></div>`;
             }
 
-            const matchedMods = state.modules.filter(m => m.title.toLowerCase().includes(query) || m.desc.toLowerCase().includes(query));
+            const matchedMods = (state.modules || []).filter(m => m.title.toLowerCase().includes(query) || m.desc.toLowerCase().includes(query));
             if (matchedMods.length > 0) {
-                html += `<div><h3 class="text-xs font-bold text-white mb-2">Modules</h3><div class="space-y-2">`;
+                totalMatches += matchedMods.length;
+                html += `<div><h3 class="text-xs font-bold text-white mb-2">Data Science • Modules</h3><div class="space-y-2">`;
                 matchedMods.forEach(m => {
-                    html += `<div class="bg-[#070b19] p-3 rounded-xl border border-teal-500/20 flex justify-between items-center"><span class="text-xs text-slate-200 font-semibold">${m.title}</span><button onclick="switchTab('modules')" class="text-xs text-teal-400 hover:underline">View</button></div>`;
+                    html += `<div class="bg-[#070b19] p-3 rounded-xl border border-teal-500/20 flex justify-between items-center"><span class="text-xs text-slate-200 font-semibold">${m.title}</span><button onclick="openSubject('ds', 'modules')" class="text-xs text-teal-400 hover:underline">View</button></div>`;
                 });
                 html += `</div></div>`;
             }
 
-            const matchedTools = state.tools.filter(t => t.name.toLowerCase().includes(query) || t.desc.toLowerCase().includes(query));
-            if (matchedTools.length > 0) {
-                html += `<div><h3 class="text-xs font-bold text-white mb-2">Tools</h3><div class="space-y-2">`;
-                matchedTools.forEach(t => {
-                    html += `<div class="bg-[#070b19] p-3 rounded-xl border border-teal-500/20 flex justify-between items-center"><span class="text-xs text-slate-200 font-semibold">${t.name} (${t.category})</span><button onclick="switchTab('tools')" class="text-xs text-teal-400 hover:underline">View</button></div>`;
+            const matchedCCMods = (state.ccModules || []).filter(m => m.title.toLowerCase().includes(query) || (m.desc && m.desc.toLowerCase().includes(query)));
+            if (matchedCCMods.length > 0) {
+                totalMatches += matchedCCMods.length;
+                html += `<div><h3 class="text-xs font-bold text-white mb-2">Cloud Computing • Modules</h3><div class="space-y-2">`;
+                matchedCCMods.forEach(m => {
+                    html += `<div class="bg-[#070b19] p-3 rounded-xl border border-sky-500/20 flex justify-between items-center"><span class="text-xs text-slate-200 font-semibold">${m.title}</span><button onclick="openSubject('cc', 'modules')" class="text-xs text-sky-400 hover:underline">View</button></div>`;
                 });
                 html += `</div></div>`;
+            }
+
+            const matchedCCExps = (state.ccExperiments || []).filter(e => e.title.toLowerCase().includes(query));
+            if (matchedCCExps.length > 0) {
+                totalMatches += matchedCCExps.length;
+                html += `<div><h3 class="text-xs font-bold text-white mb-2">Cloud Computing • Experiments</h3><div class="space-y-2">`;
+                matchedCCExps.forEach(e => {
+                    html += `<div class="bg-[#070b19] p-3 rounded-xl border border-sky-500/20 flex justify-between items-center"><span class="text-xs text-slate-200 font-semibold">${e.title}</span><button onclick="openSubject('cc', 'experiments')" class="text-xs text-sky-400 hover:underline">View</button></div>`;
+                });
+                html += `</div></div>`;
+            }
+
+            const matchedTools = (state.tools || []).filter(t => t.name.toLowerCase().includes(query) || t.desc.toLowerCase().includes(query));
+            if (matchedTools.length > 0) {
+                totalMatches += matchedTools.length;
+                html += `<div><h3 class="text-xs font-bold text-white mb-2">Data Science • Tools</h3><div class="space-y-2">`;
+                matchedTools.forEach(t => {
+                    html += `<div class="bg-[#070b19] p-3 rounded-xl border border-teal-500/20 flex justify-between items-center"><span class="text-xs text-slate-200 font-semibold">${t.name} (${t.category})</span><button onclick="openSubject('ds', 'tools')" class="text-xs text-teal-400 hover:underline">View</button></div>`;
+                });
+                html += `</div></div>`;
+            }
+
+            const matchedJobs = defaultJobRoles.filter(j => j.title.toLowerCase().includes(query) || j.description.toLowerCase().includes(query) || j.technologies.some(t => t.toLowerCase().includes(query)));
+            if (matchedJobs.length > 0) {
+                totalMatches += matchedJobs.length;
+                html += `<div><h3 class="text-xs font-bold text-white mb-2">Careers • Job Roles</h3><div class="space-y-2">`;
+                matchedJobs.forEach(j => {
+                    html += `<div class="bg-[#070b19] p-3 rounded-xl border border-rose-500/20 flex justify-between items-center"><span class="text-xs text-slate-200 font-semibold">${j.title} — ${j.technologies.slice(0, 4).join(', ')}</span><button onclick="navigatePortal('careers')" class="text-xs text-rose-400 hover:underline">View Careers</button></div>`;
+                });
+                html += `</div></div>`;
+            }
+
+            const matchedCerts = defaultCertifications.filter(c => c.title.toLowerCase().includes(query) || c.provider.toLowerCase().includes(query));
+            if (matchedCerts.length > 0) {
+                totalMatches += matchedCerts.length;
+                html += `<div><h3 class="text-xs font-bold text-white mb-2">Certifications</h3><div class="space-y-2">`;
+                matchedCerts.forEach(c => {
+                    html += `<div class="bg-[#070b19] p-3 rounded-xl border border-indigo-500/20 flex justify-between items-center"><span class="text-xs text-slate-200 font-semibold">${c.title}</span><button onclick="navigatePortal('certifications')" class="text-xs text-indigo-400 hover:underline">View</button></div>`;
+                });
+                html += `</div></div>`;
+            }
+
+            if (totalMatches === 0) {
+                html += `<div class="bg-[#070b19] p-8 rounded-2xl border border-teal-500/20 text-center text-xs text-slate-400">No matching results found for "${query}".</div>`;
             }
 
             html += `</div>`;
@@ -3169,7 +4564,11 @@ except Exception:
         function deleteProject(id) { state.projects = state.projects.filter(p => p.id !== id); saveState(); renderContent(); showToast("Project deleted."); }
 
         window.onload = function() {
-            switchTab(state.activeTab || 'home', false);
+            if (state.activeSection === 'subject') {
+                openSubject(state.activeSubject || 'ds', state.subjectTab || 'home', false);
+            } else {
+                navigatePortal(state.activePortalTab || 'home', false);
+            }
         };
     </script>
 </body>
