@@ -143,8 +143,15 @@
         .max-w-md { max-width: 28rem !important; }
         .max-w-lg { max-width: 32rem !important; }
         .max-w-2xl { max-width: 42rem !important; }
+        .max-w-4xl { max-width: 56rem !important; }
+        .max-w-5xl { max-width: 64rem !important; }
         .max-w-7xl { max-width: 80rem !important; }
+        .max-w-full { max-width: 100% !important; }
         .max-w-\[140px\] { max-width: 140px !important; }
+        .max-h-\[75vh\] { max-height: 75vh !important; }
+        .max-h-\[90vh\] { max-height: 90vh !important; }
+        .min-h-0 { min-height: 0 !important; }
+        .shrink-0, .flex-shrink-0 { flex-shrink: 0 !important; }
         .h-\[92vh\] { height: 92vh !important; }
 
         /* Spacing: Gaps & Margins */
@@ -360,6 +367,7 @@
         .resize-none { resize: none !important; }
         .whitespace-pre-wrap { white-space: pre-wrap !important; }
         .object-cover { object-fit: cover !important; }
+        .object-contain { object-fit: contain !important; }
 
         /* Hover states */
         .hover\:opacity-90:hover { opacity: 0.9 !important; }
@@ -1120,22 +1128,28 @@
         </div>
     </div>
 
-    <!-- Certificate Image / Preview Modal -->
-    <div id="certificate-preview-modal" class="fixed inset-0 bg-[#020617]/90 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-[#070b19] rounded-3xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-hidden border border-sky-500/30 flex flex-col">
-            <div class="px-6 py-4 bg-[#020617] text-white flex justify-between items-center border-b border-sky-500/20">
-                <div>
-                    <h3 id="cert-preview-title" class="font-bold text-sm text-white">Certificate Preview</h3>
-                    <p id="cert-preview-meta" class="text-[11px] text-sky-400 font-mono"></p>
+    <!-- Certificate Image / PDF Preview Modal -->
+    <div id="certificate-preview-modal" onclick="if(event.target === this) closeCertificatePreview()" class="fixed inset-0 bg-[#020617]/90 backdrop-blur-md z-50 hidden flex items-center justify-center p-3 sm:p-5">
+        <div class="bg-[#070b19] rounded-3xl shadow-2xl border border-sky-500/30 flex flex-col" style="width: min(94vw, 1040px); height: min(90vh, 860px); max-height: 90vh; overflow: hidden;">
+            <div class="px-5 py-3.5 bg-[#020617] text-white flex flex-wrap justify-between items-center gap-3 border-b border-sky-500/20" style="flex-shrink: 0;">
+                <div class="min-w-0">
+                    <h3 id="cert-preview-title" class="font-bold text-sm text-white truncate">Certificate Preview</h3>
+                    <p id="cert-preview-meta" class="text-[11px] text-sky-400 font-mono truncate"></p>
                 </div>
-                <div class="flex items-center gap-2">
+                <div class="flex items-center gap-2" style="flex-shrink: 0;">
+                    <button id="cert-preview-zoom-btn" type="button" onclick="toggleCertificateZoom()" class="hidden px-3 py-1.5 bg-sky-500/15 border border-sky-500/30 text-sky-300 hover:text-white font-semibold rounded-xl text-xs items-center gap-1.5 transition">
+                        <i class="fa-solid fa-magnifying-glass-plus text-xs"></i><span>Zoom 100%</span>
+                    </button>
+                    <button id="cert-preview-flipbook-btn" type="button" class="hidden px-3 py-1.5 bg-sky-500/15 border border-sky-500/30 text-sky-300 hover:text-white font-semibold rounded-xl text-xs items-center gap-1.5 transition">
+                        <i class="fa-solid fa-book-open text-xs"></i><span>3D Flipbook</span>
+                    </button>
                     <a id="cert-preview-download" href="#" download class="px-3 py-1.5 bg-gradient-to-r from-sky-400 to-cyan-400 text-slate-950 font-bold rounded-xl text-xs flex items-center gap-1.5">
                         <i class="fa-solid fa-download text-xs"></i><span>Download</span>
                     </a>
-                    <button onclick="closeCertificatePreview()" class="text-slate-400 hover:text-white text-2xl transition p-1"><i class="fa-solid fa-xmark"></i></button>
+                    <button type="button" onclick="closeCertificatePreview()" class="text-slate-400 hover:text-white text-2xl transition p-1"><i class="fa-solid fa-xmark"></i></button>
                 </div>
             </div>
-            <div id="cert-preview-body" class="p-6 overflow-y-auto flex-1 flex items-center justify-center bg-[#020617]/60"></div>
+            <div id="cert-preview-body" style="flex: 1 1 0%; min-height: 0; min-width: 0; overflow: auto; padding: 16px; display: flex; align-items: center; justify-content: center; background: rgba(2, 6, 23, 0.78);"></div>
         </div>
     </div>
 
@@ -4985,7 +4999,9 @@ except Exception:
                         </div>
                     ` : `
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            ${items.map(cert => `
+                            ${items.map(cert => {
+                                const isPdfCert = cert.fileData && ((cert.fileType && cert.fileType.includes('pdf')) || (cert.fileName && cert.fileName.toLowerCase().endsWith('.pdf')) || cert.fileData.startsWith('data:application/pdf'));
+                                return `
                                 <div class="portal-card bg-[#070b19] p-6 rounded-3xl border ${cert.isUserCert ? 'border-sky-400/50' : 'border-sky-500/20'} shadow-xl flex flex-col justify-between space-y-4 hover:border-sky-400/60 transition">
                                     <div>
                                         <div class="flex items-center justify-between gap-2">
@@ -4995,6 +5011,24 @@ except Exception:
                                                 <span class="px-2.5 py-1 rounded-full bg-blue-500/10 border border-blue-500/25 text-blue-300 text-[10px] font-mono">${cert.level || 'Verified'}</span>
                                             </div>
                                         </div>
+                                        ${cert.fileData ? (isPdfCert ? `
+                                            <div onclick="viewUserCertificate('${cert.id}')" class="mt-3.5 rounded-2xl bg-[#020617] border border-sky-500/25 hover:border-sky-400/60 transition cursor-pointer p-4 flex items-center justify-between gap-3">
+                                                <div class="flex items-center gap-3 min-w-0">
+                                                    <div class="w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-500/30 text-sky-400 flex items-center justify-center shrink-0">
+                                                        <i class="fa-solid fa-file-pdf text-lg"></i>
+                                                    </div>
+                                                    <div class="min-w-0">
+                                                        <p class="text-xs font-bold text-white truncate">${cert.fileName || 'Certificate.pdf'}</p>
+                                                        <p class="text-[10px] text-sky-400">Click to preview full PDF certificate</p>
+                                                    </div>
+                                                </div>
+                                                <i class="fa-solid fa-expand text-sky-400 text-xs shrink-0"></i>
+                                            </div>
+                                        ` : `
+                                            <div onclick="viewUserCertificate('${cert.id}')" class="mt-3.5 rounded-2xl bg-[#020617] border border-sky-500/25 hover:border-sky-400/60 transition cursor-pointer flex items-center justify-center" style="height: 210px; padding: 10px; overflow: hidden;">
+                                                <img src="${cert.fileData}" alt="${cert.title}" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: 8px; background: #ffffff;">
+                                            </div>
+                                        `) : ''}
                                         <h3 class="text-sm font-extrabold text-white mt-3.5">${cert.title}</h3>
                                         <p class="text-[11px] font-semibold text-sky-400 mt-0.5">${cert.provider}${cert.issueDate ? ` • ${cert.issueDate}` : ''}${cert.status ? ` • ${cert.status}` : ''}</p>
                                         <p class="text-xs text-slate-400 mt-2 leading-relaxed">${cert.desc || 'Verified certification credential.'}</p>
@@ -5006,7 +5040,7 @@ except Exception:
                                         ${cert.isUserCert ? `
                                             <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
                                                 <div class="flex items-center gap-2">
-                                                    ${cert.fileData ? `<button onclick="viewUserCertificate('${cert.id}')" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-sky-400 to-cyan-400 text-slate-950 font-bold text-[11px] flex items-center gap-1.5 shadow hover:opacity-90"><i class="fa-solid fa-eye text-[10px]"></i><span>View File</span></button>` : ''}
+                                                    ${cert.fileData ? `<button onclick="viewUserCertificate('${cert.id}')" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-sky-400 to-cyan-400 text-slate-950 font-bold text-[11px] flex items-center gap-1.5 shadow hover:opacity-90"><i class="fa-solid fa-eye text-[10px]"></i><span>View Full</span></button>` : ''}
                                                     ${cert.verifyUrl ? `<a href="${cert.verifyUrl}" target="_blank" class="px-3 py-1.5 rounded-xl bg-sky-500/10 border border-sky-500/30 text-sky-300 font-semibold text-[11px] flex items-center gap-1"><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i><span>Verify</span></a>` : ''}
                                                 </div>
                                                 <div class="flex items-center gap-1.5">
@@ -5017,7 +5051,8 @@ except Exception:
                                         ` : ''}
                                     </div>
                                 </div>
-                            `).join('')}
+                            `;
+                            }).join('')}
                         </div>
                     `}
                 </div>
@@ -5127,25 +5162,112 @@ except Exception:
             }
         }
 
+        let certPreviewBlobUrl = null;
+        let certPreviewZoomed = false;
+
+        function dataUrlToBlobUrl(dataUrl) {
+            try {
+                const parts = dataUrl.split(',');
+                const mimeMatch = parts[0].match(/:(.*?);/);
+                const mime = mimeMatch ? mimeMatch[1] : 'application/pdf';
+                const binary = atob(parts[1]);
+                const len = binary.length;
+                const bytes = new Uint8Array(len);
+                for (let i = 0; i < len; i++) bytes[i] = binary.charCodeAt(i);
+                return URL.createObjectURL(new Blob([bytes], { type: mime }));
+            } catch (e) {
+                return dataUrl;
+            }
+        }
+
+        function applyCertificateZoomState() {
+            const body = document.getElementById('cert-preview-body');
+            const img = document.getElementById('cert-preview-img');
+            const zoomBtn = document.getElementById('cert-preview-zoom-btn');
+            if (!body || !img || !zoomBtn) return;
+
+            if (certPreviewZoomed) {
+                body.style.display = 'block';
+                body.style.alignItems = '';
+                body.style.justifyContent = '';
+                img.style.maxWidth = 'none';
+                img.style.maxHeight = 'none';
+                img.style.margin = '0 auto';
+                zoomBtn.innerHTML = '<i class="fa-solid fa-compress text-xs"></i><span>Fit to Screen</span>';
+            } else {
+                body.style.display = 'flex';
+                body.style.alignItems = 'center';
+                body.style.justifyContent = 'center';
+                img.style.maxWidth = '100%';
+                img.style.maxHeight = 'min(100%, calc(90vh - 140px))';
+                img.style.margin = 'auto';
+                zoomBtn.innerHTML = '<i class="fa-solid fa-magnifying-glass-plus text-xs"></i><span>Zoom 100%</span>';
+            }
+        }
+
+        function toggleCertificateZoom() {
+            certPreviewZoomed = !certPreviewZoomed;
+            applyCertificateZoomState();
+        }
+
         function viewUserCertificate(certId) {
             const cert = (state.userCertifications || []).find(c => String(c.id) === String(certId));
             if (!cert || !cert.fileData) return;
-            const isPdf = (cert.fileType && cert.fileType.includes('pdf')) || (cert.fileName && cert.fileName.toLowerCase().endsWith('.pdf')) || cert.fileData.startsWith('data:application/pdf');
-            if (isPdf) {
-                openFlipbook(cert.fileName || 'certificate.pdf', cert.title, '', 'cert', cert.id);
-                return;
+
+            if (certPreviewBlobUrl && certPreviewBlobUrl.startsWith('blob:')) {
+                try { URL.revokeObjectURL(certPreviewBlobUrl); } catch (e) {}
+                certPreviewBlobUrl = null;
             }
+            certPreviewZoomed = false;
+
+            const isPdf = (cert.fileType && cert.fileType.includes('pdf')) || (cert.fileName && cert.fileName.toLowerCase().endsWith('.pdf')) || cert.fileData.startsWith('data:application/pdf');
             document.getElementById('cert-preview-title').innerText = cert.title;
             document.getElementById('cert-preview-meta').innerText = `${cert.provider}${cert.issueDate ? ' • ' + cert.issueDate : ''}`;
+
             const dl = document.getElementById('cert-preview-download');
             dl.href = cert.fileData;
-            dl.download = cert.fileName || 'certificate.png';
-            document.getElementById('cert-preview-body').innerHTML = `<img src="${cert.fileData}" alt="${cert.title}" class="max-w-full max-h-[75vh] object-contain rounded-2xl border border-sky-500/30 shadow-2xl">`;
+            dl.download = cert.fileName || (isPdf ? 'certificate.pdf' : 'certificate.png');
+
+            const zoomBtn = document.getElementById('cert-preview-zoom-btn');
+            const flipBtn = document.getElementById('cert-preview-flipbook-btn');
+            const body = document.getElementById('cert-preview-body');
+
+            if (isPdf) {
+                zoomBtn.classList.add('hidden');
+                zoomBtn.classList.remove('flex');
+                flipBtn.classList.remove('hidden');
+                flipBtn.classList.add('flex');
+                flipBtn.onclick = function() {
+                    openFlipbook(cert.fileName || 'certificate.pdf', cert.title, '', 'cert', cert.id);
+                };
+
+                certPreviewBlobUrl = dataUrlToBlobUrl(cert.fileData);
+                body.style.display = 'flex';
+                body.style.alignItems = 'stretch';
+                body.style.justifyContent = 'center';
+                body.innerHTML = `<iframe src="${certPreviewBlobUrl}#view=Fit" title="${cert.title}" style="width: 100%; height: 100%; min-height: 480px; border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 14px; background: #ffffff;"></iframe>`;
+            } else {
+                flipBtn.classList.add('hidden');
+                flipBtn.classList.remove('flex');
+                zoomBtn.classList.remove('hidden');
+                zoomBtn.classList.add('flex');
+
+                body.innerHTML = `<img id="cert-preview-img" src="${cert.fileData}" alt="${cert.title}" style="display: block; width: auto; height: auto; max-width: 100%; max-height: min(100%, calc(90vh - 140px)); object-fit: contain; margin: auto; border-radius: 12px; border: 1px solid rgba(56, 189, 248, 0.35); box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65); background: #ffffff;">`;
+                applyCertificateZoomState();
+            }
+
             document.getElementById('certificate-preview-modal').classList.remove('hidden');
         }
 
         function closeCertificatePreview() {
             document.getElementById('certificate-preview-modal').classList.add('hidden');
+            const body = document.getElementById('cert-preview-body');
+            if (body) body.innerHTML = '';
+            if (certPreviewBlobUrl && certPreviewBlobUrl.startsWith('blob:')) {
+                try { URL.revokeObjectURL(certPreviewBlobUrl); } catch (e) {}
+                certPreviewBlobUrl = null;
+            }
+            certPreviewZoomed = false;
         }
 
         function deleteUserCertificate(certId) {
