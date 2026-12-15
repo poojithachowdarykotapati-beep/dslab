@@ -727,18 +727,6 @@
                             </div>
                         </div>
 
-                        <!-- Completed Internship Highlight -->
-                        <div onclick="navigatePortal('careers')" class="mt-3.5 p-3 rounded-2xl bg-sky-500/10 border border-sky-500/25 text-left cursor-pointer hover:border-sky-400/50 transition">
-                            <div class="flex items-center justify-between">
-                                <span class="text-[10px] font-bold text-sky-300 uppercase tracking-wider flex items-center gap-1.5">
-                                    <i class="fa-solid fa-award text-sky-400"></i>
-                                    <span>Internship Completed</span>
-                                </span>
-                                <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[9px] font-bold">Done</span>
-                            </div>
-                            <p class="text-xs font-extrabold text-white mt-1">Data Science with Python</p>
-                        </div>
-
                         <!-- Professional Social Links -->
                         <div class="flex gap-2.5 mt-3.5">
                             <a id="id-card-github" href="https://github.com/poojithachowdarykotapati-beep" target="_blank" class="flex-1 bg-[#020617] hover:bg-sky-500/10 text-slate-200 py-2 rounded-xl text-xs font-semibold flex items-center justify-center space-x-1.5 transition border border-sky-500/30">
@@ -1884,42 +1872,6 @@ def _extract_missing_packages(code_str):
                 icon: 'fa-trophy'
             },
             {
-                id: 'hack-2',
-                title: 'AWS Cloud Builders Challenge',
-                domain: 'Cloud Computing',
-                status: 'Cloud Track',
-                theme: 'Serverless & Scalable Microservices Architecture',
-                desc: 'Design resilient, auto-scaling cloud applications using serverless compute, managed databases, and automated CI/CD pipelines.',
-                problemStatement: 'Traditional monolithic campus apps face downtime and over-provisioning costs during peak academic traffic spikes.',
-                solution: 'Architected an event-driven serverless backend using managed API gateways, stateless compute functions, and Infrastructure-as-Code.',
-                features: [
-                    'Auto-scaling serverless endpoints with zero idle server overhead',
-                    'Object storage lifecycle rules and IAM least-privilege policies',
-                    'Automated CI/CD deployment pipeline'
-                ],
-                technologies: ['AWS Lambda', 'Amazon S3', 'API Gateway', 'DynamoDB', 'Terraform'],
-                github: 'https://github.com/poojithachowdarykotapati-beep',
-                icon: 'fa-cloud-bolt'
-            },
-            {
-                id: 'hack-3',
-                title: 'Google Cloud GenAI & Data Hack',
-                domain: 'Cloud & AI',
-                status: 'Innovation Sprint',
-                theme: 'Intelligent Data Pipelines & Cloud ML Inference',
-                desc: 'Build end-to-end analytics dashboards and intelligent assistants powered by cloud data warehouses and machine learning models.',
-                problemStatement: 'Raw multi-source academic and operational datasets remain siloed and difficult to query for rapid decision-making.',
-                solution: 'Created unified cloud data ingestion workflows feeding analytical dashboards and containerized ML inference endpoints.',
-                features: [
-                    'Automated ETL data normalization into cloud data tables',
-                    'Interactive analytics and model evaluation metrics',
-                    'Containerized ML service deployment with Docker'
-                ],
-                technologies: ['GCP', 'BigQuery', 'Vertex AI', 'Python', 'Docker'],
-                github: 'https://github.com/poojithachowdarykotapati-beep',
-                icon: 'fa-brain'
-            },
-            {
                 id: 'hack-4',
                 title: 'MBU TechFest Data & Cloud Sprint',
                 domain: 'Campus Hackathon',
@@ -1980,179 +1932,166 @@ def _extract_missing_packages(code_str):
 
         const defaultSkills = [
             {
-                id: 'sk-1',
-                name: 'Cloud Computing Foundations & Architecture',
+                id: 'sk-python',
+                name: 'Python',
+                track: 'Core Programming',
+                level: 'Advanced',
+                icon: 'fa-brands fa-python',
+                desc: 'General-purpose programming, scripting, OOP, automation, backend APIs, and data analysis.',
+                fullDescription: 'Proficient in writing clean, modular Python code across data science pipelines, automation scripts, web backends (Flask), and algorithmic problem solving—leveraging standard libraries, virtual environments, file I/O, and scientific packages.',
+                topics: ['Syntax & Data Structures', 'Functions, OOP & Modules', 'File I/O, JSON & Regex', 'Scientific & Web Packages'],
+                tools: [
+                    { name: 'Python 3.12', role: 'Core interpreter, scripting & OOP development', icon: 'fa-brands fa-python' },
+                    { name: 'VS Code & Jupyter', role: 'IDE debugging & interactive notebook workflows', icon: 'fa-code' },
+                    { name: 'Flask', role: 'Lightweight REST APIs & containerized web services', icon: 'fa-server' },
+                    { name: 'Pyodide & Pip', role: 'Package management & in-browser execution', icon: 'fa-terminal' }
+                ],
+                appliedIn: ['Data Science with Python Internship', 'Data Science Lab Experiments 1–10', 'docker-flask-project'],
+                subjectTarget: 'ds'
+            },
+            {
+                id: 'sk-java',
+                name: 'Java',
+                track: 'Core Programming',
+                level: 'Core Track',
+                icon: 'fa-brands fa-java',
+                desc: 'Object-oriented programming, collections framework, exception handling, and enterprise backend fundamentals.',
+                fullDescription: 'Strong foundation in Java object-oriented design (encapsulation, inheritance, polymorphism, abstraction), Java Collections Framework, multithreading concepts, and building structured desktop/backend software.',
+                topics: ['OOP Principles', 'Collections Framework', 'Exception Handling & I/O', 'Multithreading & JDBC'],
+                tools: [
+                    { name: 'JDK (Java SE)', role: 'Compilation, JVM runtime & standard APIs', icon: 'fa-brands fa-java' },
+                    { name: 'Eclipse / IntelliJ IDEA', role: 'Code refactoring, debugging & Maven builds', icon: 'fa-laptop-code' },
+                    { name: 'Apache Maven', role: 'Dependency management & project lifecycle', icon: 'fa-cubes' },
+                    { name: 'JUnit', role: 'Unit testing & assertion verification', icon: 'fa-vial' }
+                ],
+                appliedIn: ['Object-Oriented Software Engineering', 'Algorithmic Problem Solving'],
+                subjectTarget: null
+            },
+            {
+                id: 'sk-c',
+                name: 'C',
+                track: 'Core Programming',
+                level: 'Foundational',
+                icon: 'fa-solid fa-microchip',
+                desc: 'Procedural programming, pointers, dynamic memory allocation, structures, and low-level system logic.',
+                fullDescription: 'Mastery of C fundamentals including control flow, arrays, strings, pointer arithmetic, dynamic memory management (malloc/calloc/free), structs, and file handling—forming the backbone for operating systems and DSA.',
+                topics: ['Pointers & Memory', 'Arrays, Strings & Structs', 'Dynamic Allocation', 'File Handling'],
+                tools: [
+                    { name: 'GCC Compiler', role: 'C compilation, warnings & optimization flags', icon: 'fa-terminal' },
+                    { name: 'GDB Debugger', role: 'Breakpoints, stack traces & memory inspection', icon: 'fa-bug' },
+                    { name: 'VS Code / Code::Blocks', role: 'Structured C development environment', icon: 'fa-code' }
+                ],
+                appliedIn: ['Systems & Core Programming Foundations', 'Data Structures Implementation'],
+                subjectTarget: null
+            },
+            {
+                id: 'sk-cpp',
+                name: 'C++',
+                track: 'Core Programming',
+                level: 'Intermediate',
+                icon: 'fa-solid fa-code',
+                desc: 'High-performance OOP, Standard Template Library (STL), templates, and competitive programming.',
+                fullDescription: 'Build fast, memory-efficient solutions in C++ using classes, operator overloading, templates, and the Standard Template Library (vectors, maps, sets, priority queues, algorithms) for competitive coding and system design.',
+                topics: ['OOP & Templates', 'STL Containers & Iterators', 'Time/Space Optimization', 'Competitive Coding'],
+                tools: [
+                    { name: 'G++ (C++17 / C++20)', role: 'Modern C++ compilation & STL optimization', icon: 'fa-terminal' },
+                    { name: 'C++ STL', role: 'Vectors, unordered_map, set, sort & binary search', icon: 'fa-cubes' },
+                    { name: 'VS Code', role: 'Fast competitive programming workflow & snippets', icon: 'fa-code' }
+                ],
+                appliedIn: ['Data Structures & Algorithms Practice', 'Problem Solving'],
+                subjectTarget: null
+            },
+            {
+                id: 'sk-sql',
+                name: 'SQL',
+                track: 'Data Science',
+                level: 'Core Track',
+                icon: 'fa-solid fa-database',
+                desc: 'Relational schema design, complex JOINs, aggregations, subqueries, and database connectivity.',
+                fullDescription: 'Design normalized relational databases and write analytical SQL queries using SELECT, WHERE, GROUP BY, HAVING, multi-table JOINs, subqueries, and window functions, integrating SQLite/PostgreSQL seamlessly with Python.',
+                topics: ['DDL & DML Queries', 'INNER / LEFT / RIGHT JOINs', 'Aggregations & Subqueries', 'Python DB Connectivity'],
+                tools: [
+                    { name: 'SQLite3 & MySQL', role: 'Relational tables, indexes & local/server queries', icon: 'fa-database' },
+                    { name: 'PostgreSQL', role: 'Advanced analytical queries & views', icon: 'fa-server' },
+                    { name: 'Pandas + SQLite', role: 'Loading query outputs directly into DataFrames', icon: 'fa-table' }
+                ],
+                appliedIn: ['Experiment 2: Database Connectivity', 'Global Superstore Data Analysis'],
+                subjectTarget: 'ds'
+            },
+            {
+                id: 'sk-dsa',
+                name: 'DSA (Data Structures & Algorithms)',
+                track: 'Core Programming',
+                level: 'Intermediate',
+                icon: 'fa-solid fa-sitemap',
+                desc: 'Arrays, linked lists, stacks, queues, trees, graphs, recursion, dynamic programming & complexity analysis.',
+                fullDescription: 'Analyze time and space complexity (Big-O) and implement core data structures and algorithms—searching, sorting, recursion, backtracking, trees, heaps, graphs (BFS/DFS), and dynamic programming—for technical interviews.',
+                topics: ['Arrays, Stacks & Queues', 'Trees, BST & Heaps', 'Graphs (BFS / DFS)', 'Sorting & Dynamic Programming'],
+                tools: [
+                    { name: 'C++ / Java / Python', role: 'Multi-language algorithmic implementation', icon: 'fa-code' },
+                    { name: 'LeetCode & HackerRank', role: 'Structured problem-solving & complexity drills', icon: 'fa-laptop-code' },
+                    { name: 'Big-O Profiler', role: 'Evaluating asymptotic time & space efficiency', icon: 'fa-gauge-high' }
+                ],
+                appliedIn: ['Technical Interview Preparation', 'Algorithmic Coding Sprints'],
+                subjectTarget: null
+            },
+            {
+                id: 'sk-cc',
+                name: 'Cloud Computing (CC)',
                 track: 'Cloud Computing',
                 level: 'Core Track',
-                icon: 'fa-cloud',
-                desc: 'Understand IaaS, PaaS, SaaS, virtualization, regions/availability zones, IAM security, and highly available cloud design.',
-                fullDescription: 'Master the architectural principles behind modern cloud infrastructure—from compute virtualization and software-defined networking (VPCs, subnets, load balancers) to resilient object storage, identity & access management (IAM), and cloud cost governance across AWS, Azure, and GCP.',
-                topics: ['AWS / Azure / GCP Core', 'Virtual Machines & VPC', 'Object Storage (S3)', 'IAM & Security Policies'],
+                icon: 'fa-solid fa-cloud',
+                desc: 'IaaS, PaaS, SaaS, virtualization, cloud networking, object storage, IAM security, containers & serverless.',
+                fullDescription: 'Understand cloud service models (IaaS, PaaS, SaaS), compute virtualization, VPC networking, S3 object storage, IAM security policies, Docker containers, and serverless cloud deployment architectures across AWS, Azure, and GCP.',
+                topics: ['IaaS / PaaS / SaaS Models', 'Virtualization & VPC', 'Docker & Containers', 'IAM, S3 & Serverless'],
                 tools: [
-                    { name: 'AWS Console & CLI', role: 'EC2, S3, IAM & Lambda provisioning', icon: 'fa-cloud' },
-                    { name: 'Microsoft Azure', role: 'Virtual Networks, Storage & RBAC', icon: 'fa-server' },
-                    { name: 'Google Cloud Platform', role: 'Compute Engine, Cloud Run & BigQuery', icon: 'fa-globe' },
-                    { name: 'Terraform (IaC)', role: 'Declarative cloud infrastructure automation', icon: 'fa-code-branch' },
-                    { name: 'CloudWatch / Monitoring', role: 'Metrics, logs & availability alerts', icon: 'fa-chart-area' }
+                    { name: 'AWS / Azure / GCP', role: 'Compute VMs, S3 storage, IAM & serverless functions', icon: 'fa-cloud' },
+                    { name: 'Docker', role: 'Containerizing Flask & microservice applications', icon: 'fa-cubes' },
+                    { name: 'Linux CLI', role: 'Cloud instance administration & shell scripting', icon: 'fa-terminal' },
+                    { name: 'GitHub Pages / CI/CD', role: 'Static cloud hosting & automated deployments', icon: 'fa-rocket' }
                 ],
-                appliedIn: ['Cloud Computing Lab Workspace', 'Cloud-Native Scalable Lab Portal'],
+                appliedIn: ['Cloud Computing Digital Library', 'docker-flask-project', 'Cloud-Native Lab Portal'],
                 subjectTarget: 'cc'
             },
             {
-                id: 'sk-2',
-                name: 'Containers, Docker & Kubernetes',
-                track: 'Cloud Computing',
-                level: 'Intermediate',
-                icon: 'fa-cubes',
-                desc: 'Package applications into portable containers and orchestrate scalable microservices across cloud clusters.',
-                fullDescription: 'Build reproducible, lightweight container images with multi-stage Dockerfiles, isolate application networks, and orchestrate resilient microservice deployments using Kubernetes pods, services, deployments, and horizontal auto-scaling.',
-                topics: ['Dockerfiles & Images', 'Container Networking', 'Kubernetes Pods & Services', 'Auto-Scaling'],
-                tools: [
-                    { name: 'Docker & Docker Compose', role: 'Containerizing Flask/Node apps & multi-service stacks', icon: 'fa-cubes' },
-                    { name: 'Kubernetes (kubectl)', role: 'Pod scheduling, Deployments & Services', icon: 'fa-dharmachakra' },
-                    { name: 'Flask + Docker', role: 'Containerized Python web microservice deployment', icon: 'fa-box-open' },
-                    { name: 'GitHub Container Registry', role: 'Automated image versioning & CI builds', icon: 'fa-brands fa-github' }
-                ],
-                appliedIn: ['docker-flask-project', 'Cloud Computing Experiments'],
-                subjectTarget: 'cc'
-            },
-            {
-                id: 'sk-3',
-                name: 'Python for Data Science & Analytics',
+                id: 'sk-ds',
+                name: 'Data Science (DS)',
                 track: 'Data Science',
                 level: 'Advanced',
-                icon: 'fa-python',
-                desc: 'Master data manipulation, exploratory data analysis, statistical summaries, and automated reporting workflows.',
-                fullDescription: 'Develop end-to-end analytical workflows in Python—ingesting CSV, JSON, Excel, HTML, and REST APIs, handling missing data and outliers, reshaping multi-index tables, and producing clean descriptive statistics.',
-                topics: ['Pandas DataFrames', 'NumPy Arrays', 'Data Cleaning & Imputation', 'JSON / CSV / Excel Pipelines'],
+                icon: 'fa-solid fa-chart-line',
+                desc: 'Data preprocessing, EDA, statistical visualization, machine learning clustering, and NLP sentiment analysis.',
+                fullDescription: 'Execute complete end-to-end Data Science workflows: ingesting CSV/JSON/Excel/HTML data, cleaning & wrangling with Pandas/NumPy, building statistical plots with Matplotlib/Seaborn, K-Means customer clustering, and NLP sentiment/emotion classification.',
+                topics: ['Pandas & NumPy Wrangling', 'Matplotlib & Seaborn Plots', 'Scikit-Learn ML Models', 'NLP & Sentiment Analysis'],
                 tools: [
-                    { name: 'Python 3.12', role: 'Core scripting, data structures & automation', icon: 'fa-brands fa-python' },
-                    { name: 'Pandas', role: 'DataFrames, groupby, joins & time-series analysis', icon: 'fa-table' },
-                    { name: 'NumPy', role: 'Vectorized numerical arrays & linear algebra', icon: 'fa-calculator' },
-                    { name: 'Beautiful Soup 4', role: 'HTML parsing & authorized web scraping', icon: 'fa-code' },
-                    { name: 'Jupyter / Pyodide', role: 'Interactive notebooks & live browser execution', icon: 'fa-book-open' }
+                    { name: 'Pandas & NumPy', role: 'DataFrames, cleaning, imputation & arrays', icon: 'fa-table' },
+                    { name: 'Matplotlib & Seaborn', role: 'Statistical plots, histograms & heatmaps', icon: 'fa-chart-pie' },
+                    { name: 'Scikit-Learn', role: 'K-Means clustering, TF-IDF & classifiers', icon: 'fa-brain' },
+                    { name: 'NLTK, VADER & BeautifulSoup', role: 'Web scraping & text sentiment analysis', icon: 'fa-comment-dots' },
+                    { name: 'Excel PivotTables', role: 'Business KPI dashboards & descriptive statistics', icon: 'fa-file-excel' }
                 ],
-                appliedIn: ['Data Science with Python Internship', 'DS Lab Experiments 1–7'],
+                appliedIn: ['Data Science with Python Internship', 'Data Science Lab Experiments 1–10', 'Global Superstore Sales Analysis'],
                 subjectTarget: 'ds'
             },
             {
-                id: 'sk-4',
-                name: 'Machine Learning & NLP',
-                track: 'Data Science',
-                level: 'Intermediate',
-                icon: 'fa-brain',
-                desc: 'Build predictive regression, classification, clustering, and sentiment/emotion detection pipelines.',
-                fullDescription: 'Implement supervised and unsupervised learning algorithms including feature scaling, K-Means customer segmentation with Elbow & Silhouette validation, TF-IDF text vectorization, Naive Bayes, Logistic Regression, and VADER sentiment scoring.',
-                topics: ['Scikit-Learn', 'K-Means Clustering', 'TF-IDF & Naive Bayes', 'Model Evaluation Metrics'],
-                tools: [
-                    { name: 'Scikit-Learn', role: 'K-Means, pipelines, StandardScaler & classifiers', icon: 'fa-brain' },
-                    { name: 'NLTK & VADER', role: 'Tokenization, stopwords & sentiment polarity scores', icon: 'fa-comment-dots' },
-                    { name: 'SciPy & Statsmodels', role: 'Statistical hypothesis testing & regression', icon: 'fa-square-root-variable' },
-                    { name: 'TF-IDF Vectorizer', role: 'N-gram text feature extraction for emotion detection', icon: 'fa-language' }
-                ],
-                appliedIn: ['Experiment 8: Sentiment Analysis', 'Experiment 9: Customer Clustering', 'Experiment 10: Emotion Detection'],
-                subjectTarget: 'ds'
-            },
-            {
-                id: 'sk-5',
-                name: 'Data Visualization & Storytelling',
-                track: 'Data Science',
-                level: 'Core Track',
-                icon: 'fa-chart-column',
-                desc: 'Communicate analytical findings clearly through statistical plots, distributions, heatmaps, and dashboards.',
-                fullDescription: 'Transform complex raw datasets into intuitive visual narratives using line trends, grouped bar charts, histograms, density plots, scatter intensity plots, WordClouds, and interactive Excel PivotChart executive dashboards.',
-                topics: ['Matplotlib', 'Seaborn', 'Histograms & Scatter Plots', 'Executive Dashboards'],
-                tools: [
-                    { name: 'Matplotlib', role: 'Publication-grade line, bar, scatter & distribution charts', icon: 'fa-chart-line' },
-                    { name: 'Seaborn', role: 'Statistical heatmaps, box plots & KDE curves', icon: 'fa-chart-pie' },
-                    { name: 'WordCloud', role: 'Frequency-weighted NLP text visualizations', icon: 'fa-cloud' },
-                    { name: 'Excel PivotTables', role: 'KPI dashboards, slicers & descriptive stats', icon: 'fa-file-excel' }
-                ],
-                appliedIn: ['Experiment 5: Data Visualization', 'Global Superstore Sales Analysis'],
-                subjectTarget: 'ds'
-            },
-            {
-                id: 'sk-6',
-                name: 'DevOps, Linux & SQL Databases',
-                track: 'Core Programming',
+                id: 'sk-git',
+                name: 'Git & GitHub',
+                track: 'DevOps & Tools',
                 level: 'Essential',
-                icon: 'fa-terminal',
-                desc: 'Manage Linux servers, relational queries, version control workflows, and automated cloud deployments.',
-                fullDescription: 'Combine Linux shell proficiency, relational & NoSQL database design, Git branching workflows, and CI/CD automation to ship full-stack web services and data pipelines reliably.',
-                topics: ['Linux CLI & Shell', 'SQL & Joins', 'Git & GitHub Actions', 'REST APIs'],
+                icon: 'fa-brands fa-git-alt',
+                desc: 'Distributed version control, branching, pull requests, merge conflict resolution, and GitHub Pages hosting.',
+                fullDescription: 'Manage source code cleanly using Git repositories, feature branches, staging & commits, remote sync, pull requests, issue tracking, and automated static web deployment with GitHub Pages.',
+                topics: ['Init, Stage, Commit & Push', 'Branching & Merging', 'Pull Requests & Code Review', 'GitHub Pages Deployment'],
                 tools: [
-                    { name: 'Linux Bash / CLI', role: 'Process control, permissions & automation scripts', icon: 'fa-terminal' },
-                    { name: 'SQLite / SQL & MongoDB', role: 'Relational joins, aggregations & document schemas', icon: 'fa-database' },
-                    { name: 'Git & GitHub Actions', role: 'Version control & automated Pages/CI deployment', icon: 'fa-brands fa-git-alt' },
-                    { name: 'Node.js & Express', role: 'RESTful backend APIs & middleware services', icon: 'fa-server' }
+                    { name: 'Git CLI', role: 'Branching, rebasing, diffs & commit history', icon: 'fa-brands fa-git-alt' },
+                    { name: 'GitHub', role: 'Remote repositories, collaboration & portfolio hosting', icon: 'fa-brands fa-github' },
+                    { name: 'GitHub Pages', role: 'Live static site publishing for dslab & web apps', icon: 'fa-globe' }
                 ],
-                appliedIn: ['Civic Grievance Hackathon Portal', 'Experiment 2: SQL & Web APIs'],
+                appliedIn: ['dslab Portal Deployment', 'DataScience Repo', 'All Software & Lab Repositories'],
                 subjectTarget: 'cc'
             }
         ];
 
-        const defaultCertifications = [
-            {
-                id: 'cert-1',
-                title: 'AWS Certified Cloud Practitioner (CLF-C02)',
-                provider: 'Amazon Web Services',
-                track: 'Cloud Computing',
-                level: 'Foundational',
-                status: 'Recommended Cloud Cert',
-                desc: 'Validates overall understanding of AWS Cloud concepts, security, core services, billing, and cloud architecture best practices.',
-                skills: ['EC2 & Lambda', 'S3 & RDS', 'IAM Security', 'Cloud Economics']
-            },
-            {
-                id: 'cert-2',
-                title: 'Microsoft Certified: Azure Fundamentals (AZ-900)',
-                provider: 'Microsoft Azure',
-                track: 'Cloud Computing',
-                level: 'Foundational',
-                status: 'Cloud Track',
-                desc: 'Covers cloud concepts, Azure architecture and services, governance, compliance, and cloud management tools.',
-                skills: ['Azure Compute', 'Virtual Networks', 'Azure Storage', 'RBAC & Governance']
-            },
-            {
-                id: 'cert-3',
-                title: 'Google Cloud Digital Leader',
-                provider: 'Google Cloud',
-                track: 'Cloud Computing',
-                level: 'Foundational',
-                status: 'Cloud Track',
-                desc: 'Demonstrates fluency in Google Cloud digital transformation, data/AI solutions, and infrastructure modernization.',
-                skills: ['BigQuery', 'Compute Engine', 'Cloud Run', 'Cloud Security']
-            },
-            {
-                id: 'cert-4',
-                title: 'Data Science & Machine Learning with Python',
-                provider: 'IBM / Coursera / NPTEL',
-                track: 'Data Science & AI',
-                level: 'Professional',
-                status: 'Core Specialization',
-                desc: 'Hands-on mastery of Python data analysis, visualization, supervised/unsupervised machine learning, and real-world case studies.',
-                skills: ['Python', 'Pandas & NumPy', 'Scikit-Learn', 'Data Visualization']
-            },
-            {
-                id: 'cert-5',
-                title: 'Oracle Cloud Infrastructure (OCI) Foundations',
-                provider: 'Oracle University',
-                track: 'Cloud Computing',
-                level: 'Foundational',
-                status: 'Cloud Track',
-                desc: 'Covers core OCI infrastructure, cloud networking, database services, and enterprise cloud security architecture.',
-                skills: ['OCI Compute', 'VCN Networking', 'Autonomous DB', 'Cloud IAM']
-            },
-            {
-                id: 'cert-6',
-                title: 'SQL & Relational Databases for Data Engineering',
-                provider: 'HackerRank / IBM',
-                track: 'Data Science & AI',
-                level: 'Intermediate',
-                status: 'Skill Verified',
-                desc: 'Validates complex querying, aggregations, window functions, schema design, and database connectivity with Python.',
-                skills: ['SQL Queries', 'Joins & Subqueries', 'SQLite / PostgreSQL', 'ETL Basics']
-            }
-        ];
+        const defaultCertifications = [];
 
         const defaultInternships = [
             {
@@ -4737,7 +4676,7 @@ except Exception:
 
         function renderHackathonsView() {
             const filter = state.hackathonFilter || 'all';
-            const domains = ['all', 'Civic Tech & Fullstack', 'Data Science & Civic Tech', 'Cloud Computing', 'Cloud & AI', 'Campus Hackathon'];
+            const domains = ['all', 'Civic Tech & Fullstack', 'Data Science & Civic Tech', 'Campus Hackathon'];
             const items = filter === 'all' ? defaultHackathons : defaultHackathons.filter(h => h.domain === filter);
 
             return `
@@ -4882,20 +4821,20 @@ except Exception:
 
         function renderSkillsView() {
             const filter = state.skillsFilter || 'all';
-            const tracks = ['all', 'Cloud Computing', 'Data Science', 'Core Programming'];
+            const tracks = ['all', 'Core Programming', 'Data Science', 'Cloud Computing', 'DevOps & Tools'];
             const items = filter === 'all' ? defaultSkills : defaultSkills.filter(s => s.track === filter);
 
             return `
                 <div class="space-y-6">
                     <div class="bg-[#070b19] p-6 rounded-3xl border border-sky-500/25 shadow-xl flex flex-col gap-4">
                         <div>
-                            <h2 class="text-base font-extrabold text-white"><i class="fa-solid fa-graduation-cap text-sky-400 mr-2"></i> Skills Learn</h2>
+                            <h2 class="text-base font-extrabold text-white"><i class="fa-solid fa-graduation-cap text-sky-400 mr-2"></i> Skills Learn (${defaultSkills.length} Core Skills)</h2>
                             <p class="text-xs text-slate-400 mt-1">Click any skill card to view its detailed description, tools &amp; technologies, core topics, and applied projects.</p>
                         </div>
                         <div class="flex flex-wrap gap-2">
                             ${tracks.map(t => `
                                 <button onclick="setPortalFilter('skillsFilter', '${t}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition ${filter === t ? 'bg-gradient-to-r from-sky-400 to-cyan-400 text-slate-950 font-bold' : 'bg-[#020617] text-slate-300 border border-sky-500/20 hover:text-white'}">
-                                    ${t === 'all' ? 'All Tracks' : t}
+                                    ${t === 'all' ? 'All Skills' : t}
                                 </button>
                             `).join('')}
                         </div>
@@ -4907,7 +4846,7 @@ except Exception:
                                 <div>
                                     <div class="flex items-center justify-between gap-2">
                                         <div class="w-10 h-10 rounded-xl bg-sky-500/10 border border-sky-500/30 text-sky-400 flex items-center justify-center">
-                                            <i class="fa-solid ${sk.icon}"></i>
+                                            <i class="${sk.icon && sk.icon.includes(' ') ? sk.icon : 'fa-solid ' + sk.icon}"></i>
                                         </div>
                                         <div class="flex items-center gap-2">
                                             <span class="px-2.5 py-1 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-300 text-[10px] font-bold">${sk.track}</span>
@@ -4925,7 +4864,7 @@ except Exception:
                                         </div>
                                     </div>
                                     <div class="flex items-center justify-between text-[11px] font-bold text-sky-300">
-                                        <span>${sk.tools ? sk.tools.length : 4} Tools • Click for description &amp; stack</span>
+                                        <span>${sk.tools ? sk.tools.length : 3} Tools • Click for description &amp; stack</span>
                                         <i class="fa-solid fa-arrow-right text-[10px]"></i>
                                     </div>
                                 </div>
@@ -4939,7 +4878,7 @@ except Exception:
         function openSkillDetailModal(skillId) {
             const sk = defaultSkills.find(s => s.id === skillId);
             if (!sk) return;
-            document.getElementById('skill-modal-icon').className = `fa-solid ${sk.icon || 'fa-graduation-cap'} text-base`;
+            document.getElementById('skill-modal-icon').className = `${sk.icon && sk.icon.includes(' ') ? sk.icon : 'fa-solid ' + (sk.icon || 'fa-graduation-cap')} text-base`;
             document.getElementById('skill-modal-title').innerText = sk.name;
             document.getElementById('skill-modal-meta').innerText = `${sk.track} • ${sk.level}`;
 
@@ -4959,7 +4898,7 @@ except Exception:
                         ${(sk.tools || []).map(tool => `
                             <div class="p-3.5 rounded-2xl bg-[#020617] border border-sky-500/20 flex items-start gap-3">
                                 <div class="w-8 h-8 rounded-xl bg-sky-500/10 border border-sky-500/30 text-sky-400 flex items-center justify-center shrink-0 mt-0.5">
-                                    <i class="fa-solid ${tool.icon || 'fa-wrench'} text-xs"></i>
+                                    <i class="${tool.icon && tool.icon.includes(' ') ? tool.icon : 'fa-solid ' + (tool.icon || 'fa-wrench')} text-xs"></i>
                                 </div>
                                 <div>
                                     <p class="text-xs font-bold text-white">${tool.name}</p>
@@ -4999,16 +4938,13 @@ except Exception:
 
         function renderCertificationsView() {
             const filter = state.certFilter || 'all';
-            const tracks = ['all', 'My Certificates', 'Cloud Computing', 'Data Science & AI'];
+            const tracks = ['all', 'Data Science & AI', 'Cloud Computing', 'Fullstack / Web', 'Core Programming'];
             const userCerts = (state.userCertifications || []).map(c => ({ ...c, isUserCert: true }));
             const allCerts = [...userCerts, ...defaultCertifications];
 
-            let items = allCerts;
-            if (filter === 'My Certificates') {
-                items = userCerts;
-            } else if (filter !== 'all') {
-                items = allCerts.filter(c => c.track === filter);
-            }
+            const items = (filter === 'all' || filter === 'My Certificates')
+                ? allCerts
+                : allCerts.filter(c => c.track === filter);
 
             return `
                 <div class="space-y-6">
@@ -5016,7 +4952,7 @@ except Exception:
                         <div class="flex flex-wrap items-center justify-between gap-3">
                             <div>
                                 <h2 class="text-base font-extrabold text-white"><i class="fa-solid fa-certificate text-sky-400 mr-2"></i> Certifications (${allCerts.length})</h2>
-                                <p class="text-xs text-slate-400 mt-1">Upload and showcase your earned certificates alongside Cloud Computing &amp; Data Science credentials.</p>
+                                <p class="text-xs text-slate-400 mt-1">Add and showcase your earned PDF or image certificates.</p>
                             </div>
                             <button onclick="openCertificateModal()" class="bg-gradient-to-r from-sky-400 to-cyan-400 text-slate-950 font-extrabold px-4 py-2.5 rounded-xl text-xs flex items-center gap-2 shadow-lg hover:opacity-90 transition">
                                 <i class="fa-solid fa-plus"></i>
@@ -5026,7 +4962,7 @@ except Exception:
                         <div class="flex flex-wrap gap-2">
                             ${tracks.map(t => `
                                 <button onclick="setPortalFilter('certFilter', '${t}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition ${filter === t ? 'bg-gradient-to-r from-sky-400 to-cyan-400 text-slate-950 font-bold' : 'bg-[#020617] text-slate-300 border border-sky-500/20 hover:text-white'}">
-                                    ${t === 'all' ? 'All Certifications' : (t === 'My Certificates' ? `My Certificates (${userCerts.length})` : t)}
+                                    ${t === 'all' ? 'All Certifications' : t}
                                 </button>
                             `).join('')}
                         </div>
@@ -5035,12 +4971,12 @@ except Exception:
                     ${items.length === 0 ? `
                         <div class="bg-[#070b19] p-10 rounded-3xl border border-sky-500/25 shadow-xl text-center space-y-3">
                             <div class="w-12 h-12 mx-auto rounded-2xl bg-sky-500/10 border border-sky-500/30 text-sky-400 flex items-center justify-center text-xl">
-                                <i class="fa-solid fa-certificate"></i>
+                                <i class="fa-solid fa-file-pdf"></i>
                             </div>
                             <h3 class="text-sm font-extrabold text-white">No Certificates Added Yet</h3>
-                            <p class="text-xs text-slate-400 max-w-md mx-auto">Click "Add Certificate" above to upload your certificates (PNG, JPG, or PDF) and showcase them here.</p>
+                            <p class="text-xs text-slate-400 max-w-md mx-auto">Click "Add Certificate" above to upload your certificate PDFs (or images) and view them directly here.</p>
                             <button onclick="openCertificateModal()" class="bg-gradient-to-r from-sky-400 to-cyan-400 text-slate-950 font-extrabold px-5 py-2 rounded-xl text-xs inline-flex items-center gap-1.5 shadow-md">
-                                <i class="fa-solid fa-plus"></i><span>Add Your First Certificate</span>
+                                <i class="fa-solid fa-plus"></i><span>Add Your Certificate PDF</span>
                             </button>
                         </div>
                     ` : `
