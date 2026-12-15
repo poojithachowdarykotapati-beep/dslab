@@ -2369,6 +2369,10 @@ def _extract_missing_packages(code_str):
                 }
             });
 
+            const validSkillsFilters = ['all', 'Core Programming', 'Data Science', 'Cloud Computing', 'DevOps & Tools'];
+            const validHackathonFilters = ['all', 'Civic Tech & Fullstack', 'Data Science & Civic Tech', 'Campus Hackathon'];
+            const validCertFilters = ['all', 'Data Science & AI', 'Cloud Computing', 'Fullstack / Web', 'Core Programming'];
+
             return {
                 activeSection: s.activeSection || 'portal',
                 activePortalTab: s.activePortalTab || 'home',
@@ -2378,10 +2382,10 @@ def _extract_missing_packages(code_str):
                 expandedExpId: s.expandedExpId || (baseDefaults[0] ? baseDefaults[0].id : 1),
                 expandedCCExpId: s.expandedCCExpId || (baseCCExperiments[0] ? baseCCExperiments[0].id : null),
                 careersFilter: s.careersFilter || 'all',
-                skillsFilter: s.skillsFilter || 'all',
+                skillsFilter: validSkillsFilters.includes(s.skillsFilter) ? s.skillsFilter : 'all',
                 projectsFilter: s.projectsFilter || 'all',
-                certFilter: s.certFilter || 'all',
-                hackathonFilter: s.hackathonFilter || 'all',
+                certFilter: validCertFilters.includes(s.certFilter) ? s.certFilter : 'all',
+                hackathonFilter: validHackathonFilters.includes(s.hackathonFilter) ? s.hackathonFilter : 'all',
                 profile: (s.profile && typeof s.profile === 'object') ? { ...defaultProfile, ...s.profile } : JSON.parse(JSON.stringify(defaultProfile)),
                 modules: baseModules,
                 experiments: baseDefaults,
