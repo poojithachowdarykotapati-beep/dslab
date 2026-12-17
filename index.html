@@ -1065,69 +1065,6 @@
         </div>
     </div>
 
-    <!-- Add / Edit Certificate Modal -->
-    <div id="certificate-modal" class="fixed inset-0 bg-[#020617]/90 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-[#070b19] rounded-3xl shadow-2xl max-w-lg w-full max-h-[90vh] overflow-hidden border border-sky-500/30 flex flex-col">
-            <div class="px-6 py-4 bg-[#020617] text-white flex justify-between items-center border-b border-sky-500/20">
-                <h3 id="cert-modal-heading" class="font-bold text-sm">Add Your Certificate</h3>
-                <button onclick="closeCertificateModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-base"></i></button>
-            </div>
-            <form id="certificate-form" onsubmit="handleCertificateSubmit(event)" class="p-6 space-y-3.5 text-xs overflow-y-auto flex-1">
-                <input type="hidden" id="cert-edit-id">
-                <div>
-                    <label class="block font-semibold text-slate-400 uppercase mb-1">Certificate Title *</label>
-                    <input type="text" id="cert-title-input" required placeholder="e.g., Data Science with Python Internship Certificate" class="w-full px-3.5 py-2 bg-[#020617] border border-sky-500/30 rounded-xl text-slate-200 focus:outline-none">
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    <div>
-                        <label class="block font-semibold text-slate-400 uppercase mb-1">Issuing Organization *</label>
-                        <input type="text" id="cert-provider-input" required placeholder="e.g., AWS / IBM / NPTEL / Coursera" class="w-full px-3.5 py-2 bg-[#020617] border border-sky-500/30 rounded-xl text-slate-200 focus:outline-none">
-                    </div>
-                    <div>
-                        <label class="block font-semibold text-slate-400 uppercase mb-1">Track</label>
-                        <select id="cert-track-input" class="w-full px-3.5 py-2 bg-[#020617] border border-sky-500/30 rounded-xl text-slate-200 focus:outline-none">
-                            <option value="Data Science & AI">Data Science &amp; AI</option>
-                            <option value="Cloud Computing">Cloud Computing</option>
-                            <option value="Fullstack / Web">Fullstack / Web</option>
-                            <option value="Core Programming">Core Programming</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    <div>
-                        <label class="block font-semibold text-slate-400 uppercase mb-1">Issue Date / Year</label>
-                        <input type="text" id="cert-date-input" placeholder="e.g., Dec 2026" class="w-full px-3.5 py-2 bg-[#020617] border border-sky-500/30 rounded-xl text-slate-200 focus:outline-none">
-                    </div>
-                    <div>
-                        <label class="block font-semibold text-slate-400 uppercase mb-1">Level / Credential Status</label>
-                        <input type="text" id="cert-level-input" value="Earned" placeholder="e.g., Earned, Verified, Professional" class="w-full px-3.5 py-2 bg-[#020617] border border-sky-500/30 rounded-xl text-slate-200 focus:outline-none">
-                    </div>
-                </div>
-                <div>
-                    <label class="block font-semibold text-slate-400 uppercase mb-1">Verification Link / Credential URL (Optional)</label>
-                    <input type="url" id="cert-url-input" placeholder="https://..." class="w-full px-3.5 py-2 bg-[#020617] border border-sky-500/30 rounded-xl text-slate-200 focus:outline-none">
-                </div>
-                <div>
-                    <label class="block font-semibold text-slate-400 uppercase mb-1">Skills / Technologies (Comma Separated)</label>
-                    <input type="text" id="cert-skills-input" placeholder="Python, Pandas, Cloud, SQL" class="w-full px-3.5 py-2 bg-[#020617] border border-sky-500/30 rounded-xl text-slate-200 focus:outline-none">
-                </div>
-                <div>
-                    <label class="block font-semibold text-slate-400 uppercase mb-1">Description</label>
-                    <textarea id="cert-desc-input" rows="2" placeholder="Brief description of what this certificate covers..." class="w-full px-3.5 py-2 bg-[#020617] border border-sky-500/30 rounded-xl text-slate-200 focus:outline-none"></textarea>
-                </div>
-                <div>
-                    <label class="block font-semibold text-slate-400 uppercase mb-1">Upload Certificate File (Image PNG/JPG or PDF)</label>
-                    <input type="file" id="cert-file-input" accept="image/*,application/pdf,.pdf" class="w-full px-3 py-2 bg-[#020617] border border-sky-500/30 rounded-xl text-slate-300 text-xs">
-                    <p id="cert-file-current" class="text-[10px] text-sky-400 font-mono mt-1 hidden"></p>
-                </div>
-                <div class="flex justify-end space-x-3 pt-3 border-t border-sky-500/20">
-                    <button type="button" onclick="closeCertificateModal()" class="px-4 py-2 bg-[#020617] text-slate-300 rounded-xl font-semibold border border-sky-500/30">Cancel</button>
-                    <button type="submit" class="px-5 py-2 bg-gradient-to-r from-sky-400 to-cyan-400 text-slate-950 font-bold rounded-xl shadow-md">Save Certificate</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
     <!-- Certificate Image / PDF Preview Modal -->
     <div id="certificate-preview-modal" onclick="if(event.target === this) closeCertificatePreview()" class="fixed inset-0 bg-[#020617]/90 backdrop-blur-md z-50 hidden flex items-center justify-center p-3 sm:p-5">
         <div class="bg-[#070b19] rounded-3xl shadow-2xl border border-sky-500/30 flex flex-col" style="width: min(94vw, 1040px); height: min(90vh, 860px); max-height: 90vh; overflow: hidden;">
@@ -2105,7 +2042,158 @@ def _extract_missing_packages(code_str):
             }
         ];
 
-        const defaultCertifications = [];
+        const defaultCertifications = [
+            {
+                id: 'cert-1',
+                title: 'Acquiring Data',
+                provider: 'FutureSkills Prime / Nasscom IT-ITeS SSC',
+                track: 'Data Science & AI',
+                issueDate: '26 Mar 2026',
+                level: 'Verified',
+                status: 'Course Completion',
+                verifyUrl: '',
+                skills: ['Data Acquisition', 'Data Science', 'FutureSkills Prime', 'Nasscom'],
+                desc: 'Aligned to Competency Standards developed by IT-ITeS Sector Skills Council Nasscom in collaboration with Industry and Government.',
+                fileName: 'Acquiring_Data_Nasscom.pdf',
+                fileType: 'application/pdf',
+                fileUrl: 'certificates/Acquiring_Data_Nasscom.pdf'
+            },
+            {
+                id: 'cert-2',
+                title: 'GenAI Powered Data Analytics Job Simulation',
+                provider: 'TATA & Forage',
+                track: 'Data Science & AI',
+                issueDate: '16 Feb 2026',
+                level: 'Job Simulation',
+                status: 'Verified Credential',
+                verifyUrl: '',
+                skills: ['GenAI Analytics', 'EDA & Risk Profiling', 'Data Storytelling', 'AI Strategy'],
+                desc: 'Completed practical tasks in exploratory data analysis and risk profiling, predicting delinquency with AI, business report and data storytelling, and AI-driven collections strategy.',
+                fileName: 'TATA_Forage_GenAI_Data_Analytics.pdf',
+                fileType: 'application/pdf',
+                fileUrl: 'certificates/TATA_Forage_GenAI_Data_Analytics.pdf'
+            },
+            {
+                id: 'cert-3',
+                title: 'Data Science with Python — 6 Weeks Online Internship',
+                provider: 'Skill Nexis',
+                track: 'Data Science & AI',
+                issueDate: '12 Dec 2026',
+                level: 'Internship',
+                status: 'Verified Credential',
+                verifyUrl: '',
+                skills: ['Data Science', 'Python', 'Internship', 'Analytics'],
+                desc: 'Successfully completed the 6 Weeks online internship program in Data Science with Python at Skill Nexis.',
+                fileName: 'Skill_Nexis_Data_Science_Python_Internship.jpg',
+                fileType: 'image/jpeg',
+                fileUrl: 'certificates/Skill_Nexis_Data_Science_Python_Internship.jpg'
+            },
+            {
+                id: 'cert-4',
+                title: 'What Is Generative AI?',
+                provider: 'LinkedIn Learning',
+                track: 'Data Science & AI',
+                issueDate: '20 Feb 2026',
+                level: 'Completed',
+                status: 'Verified Credential',
+                verifyUrl: '',
+                skills: ['Generative AI Tools', 'Artificial Intelligence (AI)', 'Generative AI'],
+                desc: 'Completed LinkedIn Learning course covering Generative AI Tools, Artificial Intelligence (AI), and Generative AI fundamentals.',
+                fileName: 'LinkedIn_Learning_What_Is_Generative_AI.pdf',
+                fileType: 'application/pdf',
+                fileUrl: 'certificates/LinkedIn_Learning_What_Is_Generative_AI.pdf'
+            },
+            {
+                id: 'cert-5',
+                title: 'Learn DevOps: The Complete Kubernetes Course',
+                provider: 'Udemy (Edward Viaene)',
+                track: 'Cloud Computing',
+                issueDate: '25 Jul 2026',
+                level: '15 Total Hours',
+                status: 'Verified Credential',
+                verifyUrl: 'https://ude.my/UC-8dd91855-efe8-4aea-a2db-bc5a0d9d1347',
+                skills: ['Kubernetes', 'DevOps', 'Containers', 'Cloud Native'],
+                desc: 'Completed 15-hour comprehensive DevOps and Kubernetes course covering container orchestration, deployments, and cloud-native infrastructure.',
+                fileName: 'Udemy_Complete_Kubernetes_Course.pdf',
+                fileType: 'application/pdf',
+                fileUrl: 'certificates/Udemy_Complete_Kubernetes_Course.pdf'
+            },
+            {
+                id: 'cert-6',
+                title: 'Linux: File Management for Devops',
+                provider: 'Coursera Project Network',
+                track: 'Cloud Computing',
+                issueDate: '21 Jul 2026',
+                level: 'Project Certificate',
+                status: 'Verified Credential',
+                verifyUrl: 'https://coursera.org/verify/OOXC2KOX5J60',
+                skills: ['Linux', 'File Management', 'DevOps', 'Shell'],
+                desc: 'Completed hands-on Coursera Project Network project on Linux file management for DevOps workflows.',
+                fileName: 'Coursera_Linux_File_Management_Devops.pdf',
+                fileType: 'application/pdf',
+                fileUrl: 'certificates/Coursera_Linux_File_Management_Devops.pdf'
+            },
+            {
+                id: 'cert-7',
+                title: 'Python Programming (40 Hours)',
+                provider: 'Microsoft / Skill India Digital Hub',
+                track: 'Core Programming',
+                issueDate: '21 Feb 2026',
+                level: '40 Hours',
+                status: 'Verified Credential',
+                verifyUrl: '',
+                skills: ['Python', 'Programming', 'Microsoft', 'Skill India'],
+                desc: 'Successfully completed the 40-hour online skilling course on Python Programming offered by Microsoft through Skill India Digital Hub (NSDC).',
+                fileName: 'Microsoft_Skill_India_Python_Programming.pdf',
+                fileType: 'application/pdf',
+                fileUrl: 'certificates/Microsoft_Skill_India_Python_Programming.pdf'
+            },
+            {
+                id: 'cert-8',
+                title: 'Programming using Java',
+                provider: 'Infosys Springboard',
+                track: 'Core Programming',
+                issueDate: '13 Feb 2026',
+                level: 'Verified',
+                status: 'Course Completion',
+                verifyUrl: 'https://verify.onwingspan.com',
+                skills: ['Java', 'Programming', 'Infosys Springboard'],
+                desc: 'Course completion certificate awarded by Infosys Springboard for successfully completing Programming using Java.',
+                fileName: 'Infosys_Springboard_Programming_Using_Java.pdf',
+                fileType: 'application/pdf',
+                fileUrl: 'certificates/Infosys_Springboard_Programming_Using_Java.pdf'
+            },
+            {
+                id: 'cert-9',
+                title: 'Free Online Java Certification Course',
+                provider: 'Intellipaat Academy',
+                track: 'Core Programming',
+                issueDate: '08 Mar 2026',
+                level: 'Verified',
+                status: 'Certificate ID: 31679-927-331430',
+                verifyUrl: '',
+                skills: ['Java', 'OOP', 'Core Programming'],
+                desc: 'Verified certificate from Intellipaat Academy for completing all requirements of the Java Certification Course.',
+                fileName: 'Intellipaat_Java_Certification.pdf',
+                fileType: 'application/pdf',
+                fileUrl: 'certificates/Intellipaat_Java_Certification.pdf'
+            },
+            {
+                id: 'cert-10',
+                title: 'Git Training',
+                provider: 'Simplilearn SkillUp',
+                track: 'Fullstack / Web',
+                issueDate: '08 Aug 2026',
+                level: 'Verified',
+                status: 'Certificate Code: 10573138',
+                verifyUrl: '',
+                skills: ['Git', 'Version Control', 'Git Workflows'],
+                desc: 'Completed Git Training online course from Simplilearn SkillUp covering distributed version control and repository workflows.',
+                fileName: 'Simplilearn_Git_Training.pdf',
+                fileType: 'application/pdf',
+                fileUrl: 'certificates/Simplilearn_Git_Training.pdf'
+            }
+        ];
 
         const defaultInternships = [
             {
@@ -4550,7 +4638,7 @@ except Exception:
             const dsExps = state.experiments ? state.experiments.length : 10;
             const ccMods = state.ccModules ? state.ccModules.length : 0;
             const ccExps = state.ccExperiments ? state.ccExperiments.length : 0;
-            const totalCerts = defaultCertifications.length + (state.userCertifications ? state.userCertifications.length : 0);
+            const totalCerts = defaultCertifications.length;
 
             return `
                 <div class="space-y-8">
@@ -4670,7 +4758,7 @@ except Exception:
                                     <div class="w-8 h-8 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center"><i class="fa-solid fa-certificate"></i></div>
                                 </div>
                                 <p class="text-xl font-extrabold text-white mt-3">${totalCerts}</p>
-                                <p class="text-[10px] text-indigo-400 mt-1">Upload &amp; manage your certificates</p>
+                                <p class="text-[10px] text-indigo-400 mt-1">View verified course &amp; internship certificates</p>
                             </div>
                             <div onclick="navigatePortal('careers')" class="portal-card bg-[#070b19] p-5 rounded-2xl border border-sky-500/20 shadow-lg cursor-pointer hover:border-sky-400/50 transition md:col-span-2">
                                 <div class="flex items-center justify-between">
@@ -4957,8 +5045,7 @@ except Exception:
         function renderCertificationsView() {
             const filter = state.certFilter || 'all';
             const tracks = ['all', 'Data Science & AI', 'Cloud Computing', 'Fullstack / Web', 'Core Programming'];
-            const userCerts = (state.userCertifications || []).map(c => ({ ...c, isUserCert: true }));
-            const allCerts = [...userCerts, ...defaultCertifications];
+            const allCerts = defaultCertifications;
 
             const items = (filter === 'all' || filter === 'My Certificates')
                 ? allCerts
@@ -4970,12 +5057,8 @@ except Exception:
                         <div class="flex flex-wrap items-center justify-between gap-3">
                             <div>
                                 <h2 class="text-base font-extrabold text-white"><i class="fa-solid fa-certificate text-sky-400 mr-2"></i> Certifications (${allCerts.length})</h2>
-                                <p class="text-xs text-slate-400 mt-1">Add and showcase your earned PDF or image certificates.</p>
+                                <p class="text-xs text-slate-400 mt-1">Verified course, job simulation, and internship certificates — click any certificate to view.</p>
                             </div>
-                            <button onclick="openCertificateModal()" class="bg-gradient-to-r from-sky-400 to-cyan-400 text-slate-950 font-extrabold px-4 py-2.5 rounded-xl text-xs flex items-center gap-2 shadow-lg hover:opacity-90 transition">
-                                <i class="fa-solid fa-plus"></i>
-                                <span>Add Certificate</span>
-                            </button>
                         </div>
                         <div class="flex flex-wrap gap-2">
                             ${tracks.map(t => `
@@ -4989,29 +5072,26 @@ except Exception:
                     ${items.length === 0 ? `
                         <div class="bg-[#070b19] p-10 rounded-3xl border border-sky-500/25 shadow-xl text-center space-y-3">
                             <div class="w-12 h-12 mx-auto rounded-2xl bg-sky-500/10 border border-sky-500/30 text-sky-400 flex items-center justify-center text-xl">
-                                <i class="fa-solid fa-file-pdf"></i>
+                                <i class="fa-solid fa-certificate"></i>
                             </div>
-                            <h3 class="text-sm font-extrabold text-white">No Certificates Added Yet</h3>
-                            <p class="text-xs text-slate-400 max-w-md mx-auto">Click "Add Certificate" above to upload your certificate PDFs (or images) and view them directly here.</p>
-                            <button onclick="openCertificateModal()" class="bg-gradient-to-r from-sky-400 to-cyan-400 text-slate-950 font-extrabold px-5 py-2 rounded-xl text-xs inline-flex items-center gap-1.5 shadow-md">
-                                <i class="fa-solid fa-plus"></i><span>Add Your Certificate PDF</span>
-                            </button>
+                            <h3 class="text-sm font-extrabold text-white">No Certificates in This Track</h3>
+                            <p class="text-xs text-slate-400 max-w-md mx-auto">Select "All Certifications" above to browse all verified certificates.</p>
                         </div>
                     ` : `
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                             ${items.map(cert => {
-                                const isPdfCert = cert.fileData && ((cert.fileType && cert.fileType.includes('pdf')) || (cert.fileName && cert.fileName.toLowerCase().endsWith('.pdf')) || cert.fileData.startsWith('data:application/pdf'));
+                                const certSrc = cert.fileUrl || cert.fileData;
+                                const isPdfCert = certSrc && ((cert.fileType && cert.fileType.includes('pdf')) || (cert.fileName && cert.fileName.toLowerCase().endsWith('.pdf')) || certSrc.toLowerCase().endsWith('.pdf') || certSrc.startsWith('data:application/pdf'));
                                 return `
-                                <div class="portal-card bg-[#070b19] p-6 rounded-3xl border ${cert.isUserCert ? 'border-sky-400/50' : 'border-sky-500/20'} shadow-xl flex flex-col justify-between space-y-4 hover:border-sky-400/60 transition">
+                                <div class="portal-card bg-[#070b19] p-6 rounded-3xl border border-sky-500/25 shadow-xl flex flex-col justify-between space-y-4 hover:border-sky-400/60 transition">
                                     <div>
                                         <div class="flex items-center justify-between gap-2">
                                             <span class="px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-300 text-[10px] font-bold uppercase">${cert.track}</span>
                                             <div class="flex items-center gap-1.5">
-                                                ${cert.isUserCert ? `<span class="px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[10px] font-bold">My Certificate</span>` : ''}
                                                 <span class="px-2.5 py-1 rounded-full bg-blue-500/10 border border-blue-500/25 text-blue-300 text-[10px] font-mono">${cert.level || 'Verified'}</span>
                                             </div>
                                         </div>
-                                        ${cert.fileData ? (isPdfCert ? `
+                                        ${certSrc ? (isPdfCert ? `
                                             <div onclick="viewUserCertificate('${cert.id}')" class="mt-3.5 rounded-2xl bg-[#020617] border border-sky-500/25 hover:border-sky-400/60 transition cursor-pointer p-4 flex items-center justify-between gap-3">
                                                 <div class="flex items-center gap-3 min-w-0">
                                                     <div class="w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-500/30 text-sky-400 flex items-center justify-center shrink-0">
@@ -5019,17 +5099,17 @@ except Exception:
                                                     </div>
                                                     <div class="min-w-0">
                                                         <p class="text-xs font-bold text-white truncate">${cert.fileName || 'Certificate.pdf'}</p>
-                                                        <p class="text-[10px] text-sky-400">Click to preview full PDF certificate</p>
+                                                        <p class="text-[10px] text-sky-400">Click to view full PDF certificate</p>
                                                     </div>
                                                 </div>
                                                 <i class="fa-solid fa-expand text-sky-400 text-xs shrink-0"></i>
                                             </div>
                                         ` : `
                                             <div onclick="viewUserCertificate('${cert.id}')" class="mt-3.5 rounded-2xl bg-[#020617] border border-sky-500/25 hover:border-sky-400/60 transition cursor-pointer flex items-center justify-center" style="height: 210px; padding: 10px; overflow: hidden;">
-                                                <img src="${cert.fileData}" alt="${cert.title}" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: 8px; background: #ffffff;">
+                                                <img src="${certSrc}" alt="${cert.title}" style="max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: 8px; background: #ffffff;">
                                             </div>
                                         `) : ''}
-                                        <h3 class="text-sm font-extrabold text-white mt-3.5">${cert.title}</h3>
+                                        <h3 onclick="viewUserCertificate('${cert.id}')" class="text-sm font-extrabold text-white mt-3.5 cursor-pointer hover:text-sky-300 transition">${cert.title}</h3>
                                         <p class="text-[11px] font-semibold text-sky-400 mt-0.5">${cert.provider}${cert.issueDate ? ` • ${cert.issueDate}` : ''}${cert.status ? ` • ${cert.status}` : ''}</p>
                                         <p class="text-xs text-slate-400 mt-2 leading-relaxed">${cert.desc || 'Verified certification credential.'}</p>
                                     </div>
@@ -5037,18 +5117,12 @@ except Exception:
                                         <div class="flex flex-wrap gap-1.5">
                                             ${(cert.skills || []).map(sk => `<span class="px-2.5 py-1 rounded-lg bg-[#020617] border border-sky-500/20 text-[10px] font-mono text-sky-300">${sk}</span>`).join('')}
                                         </div>
-                                        ${cert.isUserCert ? `
-                                            <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
-                                                <div class="flex items-center gap-2">
-                                                    ${cert.fileData ? `<button onclick="viewUserCertificate('${cert.id}')" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-sky-400 to-cyan-400 text-slate-950 font-bold text-[11px] flex items-center gap-1.5 shadow hover:opacity-90"><i class="fa-solid fa-eye text-[10px]"></i><span>View Full</span></button>` : ''}
-                                                    ${cert.verifyUrl ? `<a href="${cert.verifyUrl}" target="_blank" class="px-3 py-1.5 rounded-xl bg-sky-500/10 border border-sky-500/30 text-sky-300 font-semibold text-[11px] flex items-center gap-1"><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i><span>Verify</span></a>` : ''}
-                                                </div>
-                                                <div class="flex items-center gap-1.5">
-                                                    <button onclick="openCertificateModal('${cert.id}')" class="px-2.5 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-slate-300 hover:text-white text-[11px]" title="Edit Certificate"><i class="fa-solid fa-pen text-[10px]"></i></button>
-                                                    <button onclick="deleteUserCertificate('${cert.id}')" class="px-2.5 py-1.5 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-300 hover:bg-rose-500/25 text-[11px]" title="Delete Certificate"><i class="fa-solid fa-trash text-[10px]"></i></button>
-                                                </div>
+                                        <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+                                            <div class="flex items-center gap-2">
+                                                ${certSrc ? `<button onclick="viewUserCertificate('${cert.id}')" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-sky-400 to-cyan-400 text-slate-950 font-bold text-[11px] flex items-center gap-1.5 shadow hover:opacity-90"><i class="fa-solid fa-eye text-[10px]"></i><span>View Full</span></button>` : ''}
+                                                ${cert.verifyUrl ? `<a href="${cert.verifyUrl}" target="_blank" class="px-3 py-1.5 rounded-xl bg-sky-500/10 border border-sky-500/30 text-sky-300 font-semibold text-[11px] flex items-center gap-1"><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i><span>Verify</span></a>` : ''}
                                             </div>
-                                        ` : ''}
+                                        </div>
                                     </div>
                                 </div>
                             `;
@@ -5057,109 +5131,6 @@ except Exception:
                     `}
                 </div>
             `;
-        }
-
-        function openCertificateModal(certId = '') {
-            document.getElementById('cert-edit-id').value = certId || '';
-            document.getElementById('cert-modal-heading').innerText = certId ? 'Edit Certificate' : 'Add Your Certificate';
-            const fileInp = document.getElementById('cert-file-input');
-            const fileCur = document.getElementById('cert-file-current');
-            if (fileInp) fileInp.value = '';
-            if (fileCur) fileCur.classList.add('hidden');
-
-            if (certId) {
-                const cert = (state.userCertifications || []).find(c => String(c.id) === String(certId));
-                if (cert) {
-                    document.getElementById('cert-title-input').value = cert.title || '';
-                    document.getElementById('cert-provider-input').value = cert.provider || '';
-                    document.getElementById('cert-track-input').value = cert.track || 'Data Science & AI';
-                    document.getElementById('cert-date-input').value = cert.issueDate || '';
-                    document.getElementById('cert-level-input').value = cert.level || 'Earned';
-                    document.getElementById('cert-url-input').value = cert.verifyUrl || '';
-                    document.getElementById('cert-skills-input').value = (cert.skills || []).join(', ');
-                    document.getElementById('cert-desc-input').value = cert.desc || '';
-                    if (cert.fileName && fileCur) {
-                        fileCur.innerText = `Current file: ${cert.fileName}`;
-                        fileCur.classList.remove('hidden');
-                    }
-                }
-            } else {
-                document.getElementById('certificate-form').reset();
-                document.getElementById('cert-level-input').value = 'Earned';
-            }
-            document.getElementById('certificate-modal').classList.remove('hidden');
-        }
-
-        function closeCertificateModal() {
-            document.getElementById('certificate-modal').classList.add('hidden');
-        }
-
-        function handleCertificateSubmit(event) {
-            event.preventDefault();
-            const editId = document.getElementById('cert-edit-id').value;
-            const title = document.getElementById('cert-title-input').value.trim();
-            const provider = document.getElementById('cert-provider-input').value.trim();
-            const track = document.getElementById('cert-track-input').value;
-            const issueDate = document.getElementById('cert-date-input').value.trim();
-            const level = document.getElementById('cert-level-input').value.trim() || 'Earned';
-            const verifyUrl = document.getElementById('cert-url-input').value.trim();
-            const skillsRaw = document.getElementById('cert-skills-input').value;
-            const skills = skillsRaw.split(',').map(s => s.trim()).filter(Boolean);
-            const desc = document.getElementById('cert-desc-input').value.trim();
-            const fileInp = document.getElementById('cert-file-input');
-            const file = fileInp && fileInp.files && fileInp.files[0] ? fileInp.files[0] : null;
-
-            const saveCert = (fileName, fileType, fileData) => {
-                if (!state.userCertifications) state.userCertifications = [];
-                if (editId) {
-                    const existing = state.userCertifications.find(c => String(c.id) === String(editId));
-                    if (existing) {
-                        existing.title = title;
-                        existing.provider = provider;
-                        existing.track = track;
-                        existing.issueDate = issueDate;
-                        existing.level = level;
-                        existing.verifyUrl = verifyUrl;
-                        existing.skills = skills;
-                        existing.desc = desc;
-                        if (fileData) {
-                            existing.fileName = fileName;
-                            existing.fileType = fileType;
-                            existing.fileData = fileData;
-                        }
-                    }
-                } else {
-                    state.userCertifications.unshift({
-                        id: 'ucert-' + Date.now(),
-                        title,
-                        provider,
-                        track,
-                        issueDate,
-                        level,
-                        status: 'Verified Credential',
-                        verifyUrl,
-                        skills: skills.length ? skills : [track],
-                        desc: desc || `Earned certificate from ${provider}.`,
-                        fileName: fileName || null,
-                        fileType: fileType || null,
-                        fileData: fileData || null
-                    });
-                }
-                saveState();
-                closeCertificateModal();
-                renderContent();
-                showToast(`Certificate "${title}" saved!`);
-            };
-
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    saveCert(file.name, file.type || '', e.target.result);
-                };
-                reader.readAsDataURL(file);
-            } else {
-                saveCert(null, null, null);
-            }
         }
 
         let certPreviewBlobUrl = null;
@@ -5211,8 +5182,10 @@ except Exception:
         }
 
         function viewUserCertificate(certId) {
-            const cert = (state.userCertifications || []).find(c => String(c.id) === String(certId));
-            if (!cert || !cert.fileData) return;
+            const cert = defaultCertifications.find(c => String(c.id) === String(certId))
+                || (state.userCertifications || []).find(c => String(c.id) === String(certId));
+            const certSrc = cert ? (cert.fileUrl || cert.fileData) : null;
+            if (!cert || !certSrc) return;
 
             if (certPreviewBlobUrl && certPreviewBlobUrl.startsWith('blob:')) {
                 try { URL.revokeObjectURL(certPreviewBlobUrl); } catch (e) {}
@@ -5220,12 +5193,15 @@ except Exception:
             }
             certPreviewZoomed = false;
 
-            const isPdf = (cert.fileType && cert.fileType.includes('pdf')) || (cert.fileName && cert.fileName.toLowerCase().endsWith('.pdf')) || cert.fileData.startsWith('data:application/pdf');
+            const isPdf = (cert.fileType && cert.fileType.includes('pdf'))
+                || (cert.fileName && cert.fileName.toLowerCase().endsWith('.pdf'))
+                || certSrc.toLowerCase().endsWith('.pdf')
+                || certSrc.startsWith('data:application/pdf');
             document.getElementById('cert-preview-title').innerText = cert.title;
             document.getElementById('cert-preview-meta').innerText = `${cert.provider}${cert.issueDate ? ' • ' + cert.issueDate : ''}`;
 
             const dl = document.getElementById('cert-preview-download');
-            dl.href = cert.fileData;
+            dl.href = certSrc;
             dl.download = cert.fileName || (isPdf ? 'certificate.pdf' : 'certificate.png');
 
             const zoomBtn = document.getElementById('cert-preview-zoom-btn');
@@ -5238,21 +5214,25 @@ except Exception:
                 flipBtn.classList.remove('hidden');
                 flipBtn.classList.add('flex');
                 flipBtn.onclick = function() {
-                    openFlipbook(cert.fileName || 'certificate.pdf', cert.title, '', 'cert', cert.id);
+                    if (cert.fileUrl) {
+                        openFlipbook(cert.fileUrl, cert.title);
+                    } else {
+                        openFlipbook(cert.fileName || 'certificate.pdf', cert.title, '', 'cert', cert.id);
+                    }
                 };
 
-                certPreviewBlobUrl = dataUrlToBlobUrl(cert.fileData);
+                const iframeSrc = certSrc.startsWith('data:') ? (certPreviewBlobUrl = dataUrlToBlobUrl(certSrc)) : certSrc;
                 body.style.display = 'flex';
                 body.style.alignItems = 'stretch';
                 body.style.justifyContent = 'center';
-                body.innerHTML = `<iframe src="${certPreviewBlobUrl}#view=Fit" title="${cert.title}" style="width: 100%; height: 100%; min-height: 480px; border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 14px; background: #ffffff;"></iframe>`;
+                body.innerHTML = `<iframe src="${iframeSrc}#view=Fit" title="${cert.title}" style="width: 100%; height: 100%; min-height: 480px; border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 14px; background: #ffffff;"></iframe>`;
             } else {
                 flipBtn.classList.add('hidden');
                 flipBtn.classList.remove('flex');
                 zoomBtn.classList.remove('hidden');
                 zoomBtn.classList.add('flex');
 
-                body.innerHTML = `<img id="cert-preview-img" src="${cert.fileData}" alt="${cert.title}" style="display: block; width: auto; height: auto; max-width: 100%; max-height: min(100%, calc(90vh - 140px)); object-fit: contain; margin: auto; border-radius: 12px; border: 1px solid rgba(56, 189, 248, 0.35); box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65); background: #ffffff;">`;
+                body.innerHTML = `<img id="cert-preview-img" src="${certSrc}" alt="${cert.title}" style="display: block; width: auto; height: auto; max-width: 100%; max-height: min(100%, calc(90vh - 140px)); object-fit: contain; margin: auto; border-radius: 12px; border: 1px solid rgba(56, 189, 248, 0.35); box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65); background: #ffffff;">`;
                 applyCertificateZoomState();
             }
 
@@ -5268,13 +5248,6 @@ except Exception:
                 certPreviewBlobUrl = null;
             }
             certPreviewZoomed = false;
-        }
-
-        function deleteUserCertificate(certId) {
-            state.userCertifications = (state.userCertifications || []).filter(c => String(c.id) !== String(certId));
-            saveState();
-            renderContent();
-            showToast('Certificate removed.');
         }
 
         function renderCareersView() {
@@ -5858,7 +5831,7 @@ except Exception:
                 html += `</div></div>`;
             }
 
-            const allCertsSearch = [...(state.userCertifications || []), ...defaultCertifications];
+            const allCertsSearch = defaultCertifications;
             const matchedCerts = allCertsSearch.filter(c => c.title.toLowerCase().includes(query) || c.provider.toLowerCase().includes(query));
             if (matchedCerts.length > 0) {
                 totalMatches += matchedCerts.length;
